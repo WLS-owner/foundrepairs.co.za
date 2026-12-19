@@ -409,10 +409,6 @@
               <input type="tel" id="hire-whatsapp" name="whatsapp" required placeholder="082 000 0000">
             </div>
           </div>
-          <div class="field">
-            <label for="hire-email">Email</label>
-            <input type="email" id="hire-email" name="email" required autocomplete="email">
-          </div>
           <div class="row">
             <div class="field">
               <label for="hire-units">Number of units</label>
@@ -429,8 +425,28 @@
             </div>
           </div>
           <div class="field">
-            <label for="hire-address">Site or event address</label>
-            <input type="text" id="hire-address" name="address" required>
+            <label for="hire-address">Site or event suburb</label>
+            <input type="text" id="hire-address" name="address" required placeholder="e.g. Florida, Roodepoort">
+          </div>
+          <div class="field">
+            <label for="hire-area">Area</label>
+            <select id="hire-area" name="area" required>
+              <option value="" disabled selected>Select the site area</option>
+              <optgroup label="Johannesburg">
+                <option>Johannesburg Central</option>
+                <option>Johannesburg North</option>
+                <option>Johannesburg East</option>
+                <option>Johannesburg South</option>
+                <option>Johannesburg West</option>
+              </optgroup>
+              <optgroup label="Pretoria">
+                <option>Pretoria Central</option>
+                <option>Pretoria North</option>
+                <option>Pretoria East</option>
+                <option>Pretoria West</option>
+                <option>Centurion</option>
+              </optgroup>
+            </select>
           </div>
           <div class="row">
             <div class="field">
@@ -702,12 +718,16 @@
       if (!check(this)) return;
       const btn = this.querySelector('button[type=submit]');
       btn.textContent = 'Sending...'; btn.disabled = true;
-      const payload = {
-        name: this.name.value, whatsapp: this.whatsapp.value, email: this.email.value,
-        units: this.units.value, equipment: this.equipment.value, address: this.address.value,
-        startDate: this.startDate.value, endDate: this.endDate.value, source: source()
-      };
-      try { await send(HIRE_HOOK, payload); show('hire-success', 'hire-error', true); this.reset(); }
+      const detail = this.units.value + ' x ' + this.equipment.value + ', ' + this.startDate.value + ' to ' + this.endDate.value + ' [source: ' + source() + ']';
+      const payload = { data: { fields: [
+        { label: 'What is your full name?', type: 'INPUT_TEXT', value: this.name.value },
+        { label: 'What is your contact number?', type: 'INPUT_TEXT', value: this.whatsapp.value },
+        { label: 'Which suburb are you in?', type: 'INPUT_TEXT', value: this.address.value + ', ' + this.area.value },
+        { label: 'What service are you looking for?', type: 'MULTIPLE_CHOICE', value: ['opt1'], options: [{ id: 'opt1', text: 'Portable Toilet Hire' }] },
+        { label: 'Briefly describe what you need help with', type: 'INPUT_TEXT', value: detail },
+        { label: 'How urgent is this?', type: 'MULTIPLE_CHOICE', value: ['opt2'], options: [{ id: 'opt2', text: 'Starts ' + this.startDate.value }] }
+      ] } };
+      try { await send(HOMEOWNER_HOOK, payload); show('hire-success', 'hire-error', true); this.reset(); }
       catch { show('hire-success', 'hire-error', false); }
       btn.textContent = 'Send hire request'; btn.disabled = false;
     });
