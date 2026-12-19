@@ -713,6 +713,13 @@
       btn.textContent = 'Send request'; btn.disabled = false;
     });
 
+    (function () {
+      const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      const start = document.getElementById('hire-start'), end = document.getElementById('hire-end');
+      start.min = today; end.min = today;
+      start.addEventListener('change', () => { end.min = start.value || today; if (end.value && end.value < end.min) end.value = ''; });
+    })();
+
     document.getElementById('hire-form-el').addEventListener('submit', async function (e) {
       e.preventDefault();
       if (!check(this)) return;
