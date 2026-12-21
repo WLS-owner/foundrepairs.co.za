@@ -2,6 +2,9 @@ User-agent: *
 Disallow: /vetting.html
 Disallow: /topup.html
 Disallow: /account.html
+Disallow: /track.html
+Disallow: /t.html
+Disallow: /t
 Disallow: /topup-success.html
 Disallow: /payment-success.html
 Disallow: /payment-cancelled.html
