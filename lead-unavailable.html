@@ -11,6 +11,26 @@ h1{font-size:26px;font-weight:800;margin:0 0 12px} p{color:#3A475C;margin:0 0 12
 a.btn{display:inline-block;margin-top:12px;background:#0158A4;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:6px}
 @media(max-width:600px){.box{margin:24px 16px;padding:26px 22px}}
 </style></head><body>
-<div class="box"><img src="logo.png" alt="Found Repairs"><h1>This lead is no longer available</h1><p>Other contractors claimed this lead first. You have not been charged.</p><p>New leads in your area keep arriving by email. Claim early to secure them.</p>
-<a class="btn" href="https://www.foundrepairs.co.za/">Back to Found Repairs</a></div>
+<div class="box"><img src="logo.png" alt="Found Repairs"><h1 id="t">This lead is no longer available</h1><p id="m">Other contractors claimed this lead first. You have not been charged.</p>
+<div id="alt" style="display:none;margin:16px 0">
+  <a class="btn" id="card" href="#">Pay by card: shared</a>
+  <a class="btn" id="credit" href="#" style="background:#FE7E04;margin-left:6px">Use credit: shared</a>
+</div>
+<p id="m2">New leads in your area keep arriving by email. Claim early to secure them.</p>
+<a class="btn" style="background:#fff;color:#0158A4;border:1px solid #0158A4" href="https://www.foundrepairs.co.za/">Back to Found Repairs</a></div>
+<script>
+const q = new URLSearchParams(location.search), r = q.get('reason');
+const $ = id => document.getElementById(id);
+if (r === 'shared-open') {
+  $('t').textContent = 'Exclusive is no longer available';
+  $('m').textContent = 'Another contractor has already taken a shared spot on this lead, so it can no longer be exclusive. One shared spot is still open. You have not been charged.';
+  const base = 'https://n8n-production-2b2a5.up.railway.app/webhook/claim?leadId=' + encodeURIComponent(q.get('lead') || '') + '&email=' + encodeURIComponent(q.get('email') || '') + '&mode=shared';
+  $('card').href = base + '&pay=card'; $('credit').href = base + '&pay=credit';
+  $('alt').style.display = 'block'; $('m2').textContent = 'The price is shown on the shared button in your lead email.';
+} else if (r === 'yours') {
+  $('t').textContent = 'You already have this lead';
+  $('m').textContent = 'You claimed this lead earlier, so we did not charge you again. The client details are in your "New lead claimed" email.';
+  $('m2').textContent = 'Cannot find it? Check your spam folder or email leads@foundrepairs.co.za.';
+}
+</script>
 </body></html>
