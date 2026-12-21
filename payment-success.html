@@ -11,6 +11,7 @@ h1{font-size:26px;font-weight:800;margin:0 0 12px} p{color:#3A475C;margin:0 0 12
 a.btn{display:inline-block;margin-top:12px;background:#0158A4;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:6px}
 @media(max-width:600px){.box{margin:24px 16px;padding:26px 22px}}
 </style></head><body>
-<div class="box"><img src="logo.png" alt="Found Repairs"><h1>Payment received</h1><p>Thank you. The homeowner's name, phone number and job details are on their way to your email.</p><p>If they have not arrived within 5 minutes, check your spam folder or email <a href="mailto:leads@foundrepairs.co.za">leads@foundrepairs.co.za</a>.</p>
+<div class="box"><img src="logo.png" alt="Found Repairs"><h1 id="t">Payment received</h1><p>Thank you. The client's name, phone number and job details are on their way to your email.</p><p>If they have not arrived within 5 minutes, check your spam folder or email <a href="mailto:leads@foundrepairs.co.za">leads@foundrepairs.co.za</a>.</p>
 <a class="btn" href="https://www.foundrepairs.co.za/">Back to Found Repairs</a></div>
+<script>if(new URLSearchParams(location.search).get("credit")){document.getElementById("t").textContent="Lead claimed with your credit";document.title="Lead claimed | Found Repairs";}</script>
 </body></html>

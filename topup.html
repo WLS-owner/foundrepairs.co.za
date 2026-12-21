@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Load credit | Found Repairs</title><link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Figtree',Arial,sans-serif;background:#FAFAF7;color:#0C2340;margin:0;line-height:1.6}
+.box{max-width:520px;margin:64px auto;background:#fff;border:1px solid #E2E6EC;border-top:4px solid #0158A4;border-radius:10px;padding:36px 32px}
+img{height:48px;display:block;margin-bottom:24px}
+h1{font-size:26px;font-weight:800;margin:0 0 12px} p{color:#3A475C;margin:0 0 12px}
+.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 12px}
+.amounts button{font:600 17px 'Figtree',Arial,sans-serif;padding:14px 0;border:1px solid #C9D2DE;border-radius:8px;background:#fff;color:#0C2340;cursor:pointer}
+.amounts button[aria-pressed="true"]{border:2px solid #0158A4;background:#EEF4FB;color:#0158A4}
+label{display:block;font-weight:600;font-size:14px;margin:8px 0 6px}
+.field{display:flex;align-items:center;border:1px solid #C9D2DE;border-radius:8px;padding:0 12px}
+.field span{color:#56637A;font-weight:600}
+.field input{flex:1;border:0;font:17px 'Figtree',Arial,sans-serif;padding:12px 8px;outline:none;min-width:0}
+.field:focus-within{border-color:#0158A4;box-shadow:0 0 0 3px rgba(1,88,164,.15)}
+.summary{background:#F4F6F9;border-left:4px solid #FE7E04;border-radius:4px;padding:12px 16px;margin:16px 0;font-size:15px;color:#1f2933}
+.err{background:#FDECEC;color:#8A1F1F;border-radius:6px;padding:10px 14px;margin:12px 0;display:none}
+button.pay{width:100%;margin-top:4px;background:#0158A4;color:#fff;border:0;font:700 17px 'Figtree',Arial,sans-serif;padding:14px;border-radius:8px;cursor:pointer}
+button.pay:disabled{background:#9BB3CC;cursor:not-allowed}
+button:focus-visible{outline:3px solid #FE7E04;outline-offset:2px}
+.small{font-size:13px;color:#56637A;margin-top:14px}
+@media(max-width:600px){.box{margin:24px 16px;padding:26px 22px}}
+</style></head><body>
+<div class="box"><img src="logo.png" alt="Found Repairs">
+<h1>Load credit</h1>
+<p>Credit pays for leads automatically. When you claim a lead and your balance covers the price, we deduct it and send you the client's details straight away.</p>
+<p id="who"></p>
+<div class="err" id="err"></div>
+<div class="amounts" role="group" aria-label="Choose an amount">
+  <button type="button" data-v="500" aria-pressed="true">R500</button>
+  <button type="button" data-v="1000" aria-pressed="false">R1,000</button>
+  <button type="button" data-v="2000" aria-pressed="false">R2,000</button>
+</div>
+<label for="amt">Or enter an amount</label>
+<div class="field"><span>R</span><input id="amt" type="number" inputmode="numeric" min="500" step="50" value="500"></div>
+<div class="summary" id="sum"></div>
+<button class="pay" id="pay" type="button">Pay by card</button>
+<p class="small">Minimum top-up is R500. Joining offer: your first top-up gets 20% extra credit. Payments are processed by Yoco. See the <a href="contractor-terms.html">contractor terms</a> for how credit works. <a href="account.html">My account</a></p>
+</div>
+<script>
+const HOOK = 'https://n8n-production-2b2a5.up.railway.app/webhook/topup';
+const q = new URLSearchParams(location.search);
+const email = (q.get('email') || '').trim();
+const amt = document.getElementById('amt'), sum = document.getElementById('sum'), pay = document.getElementById('pay'), err = document.getElementById('err');
+const btns = Array.from(document.querySelectorAll('.amounts button'));
+const R = n => 'R' + Math.round(n).toLocaleString('en-ZA').replace(/\u00a0/g, ',');
+function showErr(t) { err.textContent = t; err.style.display = t ? 'block' : 'none'; }
+if (!email) { showErr('Open this page from the Load credit link in your Found Repairs email.'); pay.disabled = true; }
+else document.getElementById('who').textContent = 'Account: ' + email;
+if (q.get('error') === 'notapproved') showErr('We could not find an approved contractor account for this email. Email info@foundrepairs.co.za and we will sort it out.');
+function update() {
+  const v = Number(amt.value || 0);
+  btns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.v) === v)));
+  if (v < 500) { sum.textContent = 'The minimum top-up is R500.'; pay.disabled = true; return; }
+  pay.disabled = !email;
+  sum.innerHTML = 'You pay <strong>' + R(v) + '</strong>. On your first top-up your balance gets <strong>' + R(v * 1.2) + '</strong>.';
+}
+btns.forEach(b => b.addEventListener('click', () => { amt.value = b.dataset.v; update(); }));
+amt.addEventListener('input', update);
+pay.addEventListener('click', () => {
+  const v = Math.round(Number(amt.value || 0));
+  if (v < 500 || !email) return;
+  pay.disabled = true; pay.textContent = 'Opening secure payment...';
+  location.href = HOOK + '?email=' + encodeURIComponent(email) + '&amount=' + v;
+});
+update();
+</script>
+</body></html>

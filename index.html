@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Found Repairs | Vetted home repair contractors in Johannesburg and Pretoria</title>
-  <meta name="description" content="Water backup, security, roofing, pool, plumbing and electrical contractors in Johannesburg and Pretoria. Submit one request and a vetted local contractor contacts you.">
+  <meta name="description" content="Water backup, security, roofing, pool, plumbing, electrical and cleaning contractors in Johannesburg and Pretoria. Submit one request and a vetted local contractor contacts you.">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -240,7 +240,7 @@
       <div>
         <div class="hero-area">Johannesburg and Pretoria</div>
         <h1>One request. A vetted local contractor calls you.</h1>
-        <p class="lead">Water backup, security, roofing, pool, plumbing and electrical work. Tell us what you need and we send it to a maximum of two checked contractors in your area. No spam, no call centre.</p>
+        <p class="lead">Water backup, security, roofing, pool, plumbing, electrical and cleaning work. Tell us what you need and we send it to a maximum of two checked contractors in your area. No spam, no call centre.</p>
         <div class="hero-actions">
           <a href="#request" class="btn btn-primary">Request a contractor</a>
           <a href="#services" class="btn btn-quiet">See services</a>
@@ -288,6 +288,11 @@
           <h3>Electrical</h3>
           <p>Faults, tripping power, wiring, DB boards, lights and plugs, and certificates of compliance.</p>
           <a href="?service=electrical#request">Request an electrician</a>
+        </div>
+        <div class="service">
+          <h3>Cleaning</h3>
+          <p>Deep cleans, move-in and move-out cleans, carpets and upholstery, and after-builders cleaning.</p>
+          <a href="?service=cleaning#request">Request cleaning</a>
         </div>
         <div class="service">
           <h3>Pool</h3>
@@ -358,6 +363,7 @@
               <option value="Plumbing">Plumbing (leaks, burst pipes, geysers, blockages)</option>
               <option value="Electrical">Electrical (faults, wiring, DB boards, COC)</option>
               <option value="Pool">Pool (repairs, pumps, green pool, servicing)</option>
+              <option value="Cleaning">Cleaning (deep clean, move-out, carpets, after builders)</option>
             </select>
           </div>
           <div class="field hidden" id="plumb-type-field">
@@ -480,8 +486,8 @@
     <div class="wrap form-grid">
       <div class="form-intro">
         <h2>For contractors and hire companies</h2>
-        <p>Get leads for water backup, security, roofing, plumbing, electrical, pool and portable toilet hire in Johannesburg and Pretoria. You see the job and suburb before you pay, and you pay only for the leads you take. No monthly fee and no contract.</p>
-        <p>Small teams and one-person businesses are welcome. Our checks reward fast response and reliable work, whatever the size of your business.</p>
+        <p>Get leads for water backup, security, roofing, plumbing, electrical, pool, cleaning and portable toilet hire in Johannesburg and Pretoria. You see the job and suburb before you pay, and you pay only for the leads you take. No monthly fee and no contract.</p>
+        <p>Small teams and one-person businesses are welcome. Our checks reward fast response and reliable work, whatever the size of your business. Already with us? <a href="account.html">Open your account</a>.</p>
         <ul class="price-list">
           <li><span>Shared leads from</span><span>R100</span></li>
           <li><span>Contractors per shared lead</span><span>2 maximum</span></li>
@@ -522,6 +528,7 @@
             <div class="area-group">
               <label><input type="checkbox" name="svc" value="Plumbing"> Plumbing</label>
               <label><input type="checkbox" name="svc" value="Pool"> Pool</label>
+              <label><input type="checkbox" name="svc" value="Cleaning"> Cleaning</label>
               <label><input type="checkbox" name="svc" value="Portable Toilet Hire"> Portable toilet hire</label>
             </div>
           </div>
@@ -638,6 +645,7 @@
       'Security': 'electric fence repair, 4 CCTV cameras, gate motor',
       'Roofing': 'leak above the lounge, gutter repair, waterproofing',
       'Pool': 'green pool, pump not working, leaking pool',
+      'Cleaning': '3 bedroom move-out clean, carpet cleaning, after-builders clean',
       'Electrical': 'power keeps tripping, no power to plugs, DB board COC',
       'Plumbing:General': 'leaking tap, blocked drain, running toilet',
       'Plumbing:Emergency': 'burst pipe, burst geyser, no water',
@@ -661,7 +669,7 @@
     // Prefill from links like ?service=water-backup&suburb=Florida
     (function prefill() {
       const q = new URLSearchParams(location.search);
-      const map = { 'water-backup': 'Water backup', 'security': 'Security', 'roofing': 'Roofing', 'plumbing': 'Plumbing', 'electrical': 'Electrical', 'pool': 'Pool' };
+      const map = { 'water-backup': 'Water backup', 'security': 'Security', 'roofing': 'Roofing', 'plumbing': 'Plumbing', 'electrical': 'Electrical', 'pool': 'Pool', 'cleaning': 'Cleaning' };
       const s = map[(q.get('service') || '').toLowerCase()];
       if (s) { serviceSel.value = s; togglePlumb(); }
       const job = (q.get('job') || '').toLowerCase();
