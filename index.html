@@ -166,6 +166,11 @@
     .price-note { font-size: 14px; color: #E1E7EF; margin-top: 14px; }
     .pros .btn-primary { background: var(--orange); }
     .pros .btn-primary:hover { background: #E06E00; }
+    .pro-account { margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.15); }
+    .pro-account p { font-weight: 600; color: var(--white) !important; margin-bottom: 12px; }
+    .pro-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-quiet-dark { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.5); }
+    .btn-quiet-dark:hover { border-color: var(--white); }
 
     /* CONTACT + FOOTER */
     .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
@@ -193,7 +198,9 @@
 
     @media (max-width: 900px) {
       .wrap { padding: 0 20px; }
-      nav ul li:not(:last-child) { display: none; }
+      nav ul li:not(:last-child):not(.nav-login) { display: none; }
+      nav ul { gap: 14px; }
+      .nav-login a { font-size: 14px; }
       .hero { padding: 56px 0 48px; }
       .hero-grid, .form-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
       .row { grid-template-columns: 1fr; }
@@ -230,6 +237,7 @@
         <li><a href="#hire">Toilet hire</a></li>
         <li><a href="#contractors">For contractors</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li class="nav-login"><a href="account.html">Contractor login</a></li>
         <li><a href="#request" class="nav-cta">Request a contractor</a></li>
       </ul>
     </div>
@@ -487,13 +495,17 @@
       <div class="form-intro">
         <h2>For contractors and hire companies</h2>
         <p>Get leads for water backup, security, roofing, plumbing, electrical, pool, cleaning and portable toilet hire in Johannesburg and Pretoria. You see the job and suburb before you pay, and you pay only for the leads you take. No monthly fee and no contract.</p>
-        <p>Small teams and one-person businesses are welcome. Our checks reward fast response and reliable work, whatever the size of your business. Already with us? <a href="account.html">Open your account</a>.</p>
+        <p>Small teams and one-person businesses are welcome. Our checks reward fast response and reliable work, whatever the size of your business.</p>
         <ul class="price-list">
-          <li><span>Shared leads from</span><span>R100</span></li>
+          <li><span>Shared leads from</span><span>R80</span></li>
           <li><span>Contractors per shared lead</span><span>2 maximum</span></li>
           <li><span>Exclusive leads</span><span>Only you</span></li>
         </ul>
         <p class="price-note">We send the full price list once you apply.</p>
+        <div class="pro-account">
+          <p>Already a Found Repairs contractor?</p>
+          <div class="pro-links"><a class="btn btn-quiet-dark" href="account.html">My account</a><a class="btn btn-primary" href="topup.html">Load credit</a></div>
+        </div>
       </div>
       <div class="card">
         <form id="contractor-form-el" novalidate>
