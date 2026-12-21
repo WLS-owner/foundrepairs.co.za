@@ -40,6 +40,9 @@
     .notice.ok { background:var(--tint); border:1px solid var(--blue); }
     .notice.err { background:#FDECEC; border:1px solid #D64545; color:#8A1F1F; }
         @media (max-width:640px) { .row { grid-template-columns:1fr; } .card { padding:20px; } h1 { font-size:26px; } .btn { width:100%; } }
+      .svc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .svc-list label { display: flex; gap: 8px; align-items: center; font-weight: 500; }
+    .svc-list input { width: 18px; height: 18px; }
   </style>
 </head>
 <body>
@@ -73,12 +76,16 @@
         </div>
         <div class="row">
           <div class="field">
-            <label for="v-service">Main service</label>
-            <select id="v-service" name="service" required>
-              <option value="" disabled selected>Select service</option>
-              <option>Water backup</option><option>Security</option><option>Roofing</option>
-              <option>Plumbing</option><option>Pool</option><option>Portable Toilet Hire</option>
-            </select>
+            <label>Services you offer</label>
+            <div class="svc-list" id="v-services">
+              <label><input type="checkbox" name="svc" value="Water backup"> Water backup</label>
+              <label><input type="checkbox" name="svc" value="Security"> Security</label>
+              <label><input type="checkbox" name="svc" value="Roofing"> Roofing</label>
+              <label><input type="checkbox" name="svc" value="Plumbing"> Plumbing</label>
+              <label><input type="checkbox" name="svc" value="Electrical"> Electrical</label>
+              <label><input type="checkbox" name="svc" value="Pool"> Pool</label>
+              <label><input type="checkbox" name="svc" value="Portable Toilet Hire"> Portable toilet hire</label>
+            </div>
           </div>
           <div class="field">
             <label for="v-years">Years trading</label>
@@ -187,26 +194,31 @@
   <script>
     const HOOK = 'https://n8n-production-2b2a5.up.railway.app/webhook/contractor-vetting';
     const TRADE = {
-      'Plumbing': ['Are you registered with PIRB?', 'Plumbing Industry Registration Board. Needed to issue plumbing and geyser certificates of compliance.'],
-      'Security': ['Are you registered with PSIRA?', 'Needed for installing security equipment. If you install electric fences, you can also upload your installer certificate.']
+      'Plumbing': ['PIRB (plumbing)', 'PIRB is needed for plumbing and geyser certificates of compliance.'],
+      'Electrical': ['a registered electrical contractor or wireman\'s licence (electrical)', 'Registration with the Department of Employment and Labour is needed to issue electrical certificates of compliance.'],
+      'Security': ['PSIRA (security)', 'PSIRA is needed for installing security equipment. Electric fence installers can also upload their installer certificate.']
     };
     const q = new URLSearchParams(location.search);
     const f = document.getElementById('vet-form');
     if (q.get('email')) { f.email.value = q.get('email'); f.email.readOnly = true; }
     else { document.querySelector('.card').innerHTML = '<p>Open this page from the link in your Found Repairs email. If you have not applied yet, <a href="index.html#contractors">apply here</a>.</p>'; }
     if (q.get('b')) f.businessName.value = q.get('b');
-    if (q.get('s')) f.service.value = q.get('s');
+    const svcBoxes = () => Array.from(f.querySelectorAll('input[name=svc]'));
+    const chosen = () => svcBoxes().filter(b => b.checked).map(b => b.value);
+    if (q.get('s')) { const pre = q.get('s').split(',').map(x => x.trim()); svcBoxes().forEach(b => b.checked = pre.includes(b.value)); }
 
     function setTrade() {
-      const t = TRADE[f.service.value];
-      document.getElementById('trade-block').classList.toggle('hidden', !t);
-      f.hasTradeRegistration.required = !!t;
-      if (t) {
-        document.getElementById('trade-label').textContent = t[0];
-        document.getElementById('trade-hint').textContent = t[1];
+      const ts = chosen().filter(x => TRADE[x]);
+      document.getElementById('trade-block').classList.toggle('hidden', !ts.length);
+      f.hasTradeRegistration.required = ts.length > 0;
+      if (ts.length) {
+        const names = ts.map(x => TRADE[x][0]);
+        const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+        document.getElementById('trade-label').textContent = 'Do you have ' + list + '?';
+        document.getElementById('trade-hint').textContent = (ts.length > 1 ? 'Upload whichever certificates you have. ' : '') + ts.map(x => TRADE[x][1]).join(' ');
       }
     }
-    f.service.addEventListener('change', setTrade); setTrade();
+    svcBoxes().forEach(b => b.addEventListener('change', setTrade)); setTrade();
 
     // Shrink photos before upload so slow connections still work
     function shrink(file, max = 1600) {
@@ -228,13 +240,15 @@
     f.addEventListener('submit', async e => {
       e.preventDefault();
       if (!f.checkValidity()) { f.reportValidity(); return; }
+      if (!chosen().length) { alert('Tick at least one service you offer.'); return; }
       const btn = f.querySelector('button'); btn.textContent = 'Uploading...'; btn.disabled = true;
 
       const fd = new FormData();
-      ['businessName','email','service','yearsTrading','registration','hasTradeRegistration','googleName','avgJobValue','jobsCompleted','phone','whatsapp','writtenQuotes','guarantee','responseTime','teamSize','insurance']
+      ['businessName','email','yearsTrading','registration','hasTradeRegistration','googleName','avgJobValue','jobsCompleted','phone','whatsapp','writtenQuotes','guarantee','responseTime','teamSize','insurance']
         .forEach(k => fd.append(k, f[k].value.trim()));
       if (f.registrationDoc.files[0]) fd.append('registrationDoc', await shrink(f.registrationDoc.files[0]));
       if (f.tradeDoc.files[0]) fd.append('tradeDoc', await shrink(f.tradeDoc.files[0]));
+      fd.append('service', chosen().join(', '));
       fd.append('applicationId', q.get('id') || '');
 
       try {

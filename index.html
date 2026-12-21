@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Found Repairs | Vetted home repair contractors in Johannesburg and Pretoria</title>
-  <meta name="description" content="Water backup, security, roofing, pool and plumbing contractors in Johannesburg and Pretoria. Submit one request and a vetted local contractor contacts you.">
+  <meta name="description" content="Water backup, security, roofing, pool, plumbing and electrical contractors in Johannesburg and Pretoria. Submit one request and a vetted local contractor contacts you.">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -240,7 +240,7 @@
       <div>
         <div class="hero-area">Johannesburg and Pretoria</div>
         <h1>One request. A vetted local contractor calls you.</h1>
-        <p class="lead">Water backup, security, roofing, pool and plumbing work. Tell us what you need and we send it to a maximum of two checked contractors in your area. No spam, no call centre.</p>
+        <p class="lead">Water backup, security, roofing, pool, plumbing and electrical work. Tell us what you need and we send it to a maximum of two checked contractors in your area. No spam, no call centre.</p>
         <div class="hero-actions">
           <a href="#request" class="btn btn-primary">Request a contractor</a>
           <a href="#services" class="btn btn-quiet">See services</a>
@@ -283,6 +283,11 @@
           <h3>Plumbing</h3>
           <p>Burst pipes, geysers, leaks and blockages. Emergencies go to plumbers who take same-day call-outs.</p>
           <a href="?service=plumbing#request">Request plumbing</a>
+        </div>
+        <div class="service">
+          <h3>Electrical</h3>
+          <p>Faults, tripping power, wiring, DB boards, lights and plugs, and certificates of compliance.</p>
+          <a href="?service=electrical#request">Request an electrician</a>
         </div>
         <div class="service">
           <h3>Pool</h3>
@@ -351,6 +356,7 @@
               <option value="Security">Security (fencing, CCTV, alarms, gate motors)</option>
               <option value="Roofing">Roofing (leaks, waterproofing, gutters)</option>
               <option value="Plumbing">Plumbing (leaks, burst pipes, geysers, blockages)</option>
+              <option value="Electrical">Electrical (faults, wiring, DB boards, COC)</option>
               <option value="Pool">Pool (repairs, pumps, green pool, servicing)</option>
             </select>
           </div>
@@ -378,12 +384,12 @@
           </div>
           <label class="consent">
             <input type="checkbox" id="hw-consent" required>
-            <span>I agree that Found Repairs may share my details with up to two contractors for this request, as set out in the <a href="privacy.html">privacy policy</a>.</span>
+            <span>I agree that Found Repairs may share my details with up to two contractors for this request and send me SMS updates about it, as set out in the <a href="privacy.html">privacy policy</a>.</span>
           </label>
           <div class="notice ok" id="hw-success">
             Request received. It has gone straight to vetted contractors who serve your area, and the first to accept will contact you directly.
           </div>
-          <div class="notice err" id="hw-error">The request did not go through. Try again, or call us on 082 355 1659.</div>
+          <div class="notice err" id="hw-error">The request did not go through. Try again, or call us on 079 405 2390.</div>
           <button type="submit" class="btn btn-primary">Send request</button>
         </form>
       </div>
@@ -460,10 +466,10 @@
           </div>
           <label class="consent">
             <input type="checkbox" id="hire-consent" required>
-            <span>I agree that Found Repairs may share my details with up to two hire companies for this request, as set out in the <a href="privacy.html">privacy policy</a>.</span>
+            <span>I agree that Found Repairs may share my details with up to two hire companies for this request and send me SMS updates about it, as set out in the <a href="privacy.html">privacy policy</a>.</span>
           </label>
           <div class="notice ok" id="hire-success">Request received. It has gone straight to hire companies that serve your area, and the first to accept will contact you directly.</div>
-          <div class="notice err" id="hire-error">The request did not go through. Try again, or call us on 082 355 1659.</div>
+          <div class="notice err" id="hire-error">The request did not go through. Try again, or call us on 079 405 2390.</div>
           <button type="submit" class="btn btn-primary">Send hire request</button>
         </form>
       </div>
@@ -474,7 +480,7 @@
     <div class="wrap form-grid">
       <div class="form-intro">
         <h2>For contractors and hire companies</h2>
-        <p>Get leads for water backup, security, roofing, plumbing, pool and portable toilet hire in Johannesburg and Pretoria. You see the job and suburb before you pay, and you pay only for the leads you take. No monthly fee and no contract.</p>
+        <p>Get leads for water backup, security, roofing, plumbing, electrical, pool and portable toilet hire in Johannesburg and Pretoria. You see the job and suburb before you pay, and you pay only for the leads you take. No monthly fee and no contract.</p>
         <p>Small teams and one-person businesses are welcome. Our checks reward fast response and reliable work, whatever the size of your business.</p>
         <ul class="price-list">
           <li><span>Shared leads from</span><span>R100</span></li>
@@ -505,20 +511,19 @@
               <input type="tel" id="ct-whatsapp" name="whatsapp" required placeholder="082 000 0000">
             </div>
           </div>
-          <div class="row">
-            <div class="field">
-              <label for="ct-service">Main service</label>
-              <select id="ct-service" name="service" required>
-                <option value="" disabled selected>Select service</option>
-                <option value="Water backup">Water backup</option>
-                <option value="Security">Security</option>
-                <option value="Roofing">Roofing</option>
-                <option value="Plumbing">Plumbing</option>
-                <option value="Pool">Pool</option>
-                <option value="Portable Toilet Hire">Portable toilet hire</option>
-              </select>
+          <div class="field"><label>Services you offer</label><span class="hint">Tick every service you do. You get leads for each one.</span></div>
+          <div class="areas services-pick">
+            <div class="area-group">
+              <label><input type="checkbox" name="svc" value="Water backup"> Water backup</label>
+              <label><input type="checkbox" name="svc" value="Security"> Security</label>
+              <label><input type="checkbox" name="svc" value="Roofing"> Roofing</label>
+              <label><input type="checkbox" name="svc" value="Electrical"> Electrical</label>
             </div>
-
+            <div class="area-group">
+              <label><input type="checkbox" name="svc" value="Plumbing"> Plumbing</label>
+              <label><input type="checkbox" name="svc" value="Pool"> Pool</label>
+              <label><input type="checkbox" name="svc" value="Portable Toilet Hire"> Portable toilet hire</label>
+            </div>
           </div>
           <div class="field"><label>Areas you serve</label><span class="hint">Tick every area you work in.</span></div>
           <div class="areas">
@@ -561,7 +566,7 @@
       <ul class="contact-list">
         <li><small>Homeowners</small><a href="mailto:info@foundrepairs.co.za">info@foundrepairs.co.za</a></li>
         <li><small>Contractors</small><a href="mailto:leads@foundrepairs.co.za">leads@foundrepairs.co.za</a></li>
-        <li><small>WhatsApp and phone</small><a href="https://wa.me/27823551659">082 355 1659</a></li>
+        <li><small>Phone</small><a href="tel:+27794052390">079 405 2390</a></li>
         <li><small>Area</small><span>Johannesburg and Pretoria, Gauteng</span></li>
       </ul>
     </div>
@@ -575,7 +580,7 @@
   </footer>
 
   <script>
-    const WA_NUMBER = '27823551659';
+    const WA_NUMBER = '27794052390';
     const HOMEOWNER_HOOK = 'https://n8n-production-2b2a5.up.railway.app/webhook/473c1955-7329-484b-8791-8c4723759ab3';
     const HIRE_HOOK = 'https://n8n-production-2b2a5.up.railway.app/webhook/d56c435f-21e7-4173-a046-d35eb29952df';
     const CONTRACTOR_HOOK = 'https://n8n-production-2b2a5.up.railway.app/webhook/290d63db-414e-47b3-a093-ed2040de4353';
@@ -633,6 +638,7 @@
       'Security': 'electric fence repair, 4 CCTV cameras, gate motor',
       'Roofing': 'leak above the lounge, gutter repair, waterproofing',
       'Pool': 'green pool, pump not working, leaking pool',
+      'Electrical': 'power keeps tripping, no power to plugs, DB board COC',
       'Plumbing:General': 'leaking tap, blocked drain, running toilet',
       'Plumbing:Emergency': 'burst pipe, burst geyser, no water',
       'Plumbing:Geyser replacement': '150 litre electric geyser, leaking geyser, geyser with COC'
@@ -655,7 +661,7 @@
     // Prefill from links like ?service=water-backup&suburb=Florida
     (function prefill() {
       const q = new URLSearchParams(location.search);
-      const map = { 'water-backup': 'Water backup', 'security': 'Security', 'roofing': 'Roofing', 'plumbing': 'Plumbing', 'pool': 'Pool' };
+      const map = { 'water-backup': 'Water backup', 'security': 'Security', 'roofing': 'Roofing', 'plumbing': 'Plumbing', 'electrical': 'Electrical', 'pool': 'Pool' };
       const s = map[(q.get('service') || '').toLowerCase()];
       if (s) { serviceSel.value = s; togglePlumb(); }
       const job = (q.get('job') || '').toLowerCase();
@@ -742,13 +748,15 @@
     document.getElementById('contractor-form-el').addEventListener('submit', async function (e) {
       e.preventDefault();
       if (!check(this)) return;
+      const svcs = Array.from(this.querySelectorAll('input[name=svc]:checked')).map(b => b.value);
+      if (!svcs.length) { alert('Tick at least one service you offer.'); return; }
       if (!areaBoxes().some(a => a.checked)) { alert('Tick at least one area you serve.'); return; }
       const btn = this.querySelector('button[type=submit]');
       btn.textContent = 'Sending...'; btn.disabled = true;
       const payload = {
         businessName: this.businessName.value, contactPerson: this.contactPerson.value,
         email: this.email.value, whatsapp: this.whatsapp.value,
-        service: this.service.value, area: areaBoxes().filter(a => a.checked).map(a => a.value).join(', ')
+        service: svcs.join(', '), area: areaBoxes().filter(a => a.checked).map(a => a.value).join(', ')
       };
       try { await send(CONTRACTOR_HOOK, payload); show('ct-success', 'ct-error', true); this.reset(); }
       catch { show('ct-success', 'ct-error', false); }
