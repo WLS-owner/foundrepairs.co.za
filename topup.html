@@ -52,6 +52,7 @@ const R = n => 'R' + Math.round(n).toLocaleString('en-ZA').replace(/\u00a0/g, ',
 function showErr(t) { err.textContent = t; err.style.display = t ? 'block' : 'none'; }
 if (!email) { document.getElementById('emailBox').style.display = 'block'; em.addEventListener('input', () => { email = em.value.trim(); update(); }); }
 else document.getElementById('who').textContent = 'Account: ' + email;
+if (q.get('low')) showErr('Your credit balance is too low for this lead (R' + q.get('low') + '). Load credit below, then click Use credit in the lead email again. Or go back and pay by card.');
 if (q.get('error') === 'notapproved') showErr('We could not find an approved contractor account for this email. Email info@foundrepairs.co.za and we will sort it out.');
 function update() {
   const v = Number(amt.value || 0);
