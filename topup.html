@@ -28,6 +28,7 @@ button:focus-visible{outline:3px solid #FE7E04;outline-offset:2px}
 <h1>Load credit</h1>
 <p>Credit pays for leads automatically. When you claim a lead and your balance covers the price, we deduct it and send you the client's details straight away.</p>
 <p id="who"></p>
+<div id="emailBox" style="display:none"><label for="em">Email you registered with</label><div class="field"><input id="em" type="email" autocomplete="email" placeholder="you@business.co.za"></div></div>
 <div class="err" id="err"></div>
 <div class="amounts" role="group" aria-label="Choose an amount">
   <button type="button" data-v="500" aria-pressed="true">R500</button>
@@ -43,26 +44,27 @@ button:focus-visible{outline:3px solid #FE7E04;outline-offset:2px}
 <script>
 const HOOK = 'https://n8n-production-2b2a5.up.railway.app/webhook/topup';
 const q = new URLSearchParams(location.search);
-const email = (q.get('email') || '').trim();
+let email = (q.get('email') || '').trim();
+const em = document.getElementById('em');
 const amt = document.getElementById('amt'), sum = document.getElementById('sum'), pay = document.getElementById('pay'), err = document.getElementById('err');
 const btns = Array.from(document.querySelectorAll('.amounts button'));
 const R = n => 'R' + Math.round(n).toLocaleString('en-ZA').replace(/\u00a0/g, ',');
 function showErr(t) { err.textContent = t; err.style.display = t ? 'block' : 'none'; }
-if (!email) { showErr('Open this page from the Load credit link in your Found Repairs email.'); pay.disabled = true; }
+if (!email) { document.getElementById('emailBox').style.display = 'block'; em.addEventListener('input', () => { email = em.value.trim(); update(); }); }
 else document.getElementById('who').textContent = 'Account: ' + email;
 if (q.get('error') === 'notapproved') showErr('We could not find an approved contractor account for this email. Email info@foundrepairs.co.za and we will sort it out.');
 function update() {
   const v = Number(amt.value || 0);
   btns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.v) === v)));
   if (v < 500) { sum.textContent = 'The minimum top-up is R500.'; pay.disabled = true; return; }
-  pay.disabled = !email;
+  pay.disabled = !email.includes('@');
   sum.innerHTML = 'You pay <strong>' + R(v) + '</strong>. On your first top-up your balance gets <strong>' + R(v * 1.2) + '</strong>.';
 }
 btns.forEach(b => b.addEventListener('click', () => { amt.value = b.dataset.v; update(); }));
 amt.addEventListener('input', update);
 pay.addEventListener('click', () => {
   const v = Math.round(Number(amt.value || 0));
-  if (v < 500 || !email) return;
+  if (v < 500 || !email.includes('@')) { if (!email.includes('@')) em.focus(); return; }
   pay.disabled = true; pay.textContent = 'Opening secure payment...';
   location.href = HOOK + '?email=' + encodeURIComponent(email) + '&amount=' + v;
 });
