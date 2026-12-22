@@ -148,6 +148,8 @@
     .notice.ok { background: var(--tint); border: 1px solid var(--blue); color: var(--ink); }
     .notice.err { background: #FDECEC; border: 1px solid #D64545; color: #8A1F1F; }
     .notice .btn { margin-top: 12px; padding: 10px 18px; font-size: 15px; }
+    .notice .copy { margin: 8px 0 4px; padding: 6px 12px; font-size: 14px; }
+    .notice a { color: var(--blue); font-weight: 600; word-break: break-all; }
     .btn-whatsapp { background: #128C4A; color: var(--white); }
 
     /* HIRE */
@@ -237,6 +239,7 @@
         <li><a href="#hire">Toilet hire</a></li>
         <li><a href="#contractors">For contractors</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li class="nav-login"><a href="track.html">Track a request</a></li>
         <li class="nav-login"><a href="account.html">Contractor login</a></li>
         <li><a href="#request" class="nav-cta">Request a contractor</a></li>
       </ul>
@@ -335,6 +338,11 @@
             </div>
           </div>
           <div class="field">
+            <label for="hw-email">Email</label>
+            <input type="email" id="hw-email" name="email" required autocomplete="email" placeholder="you@example.com">
+            <span class="hint">We email you a link to follow your request. Contractors call you on your mobile.</span>
+          </div>
+          <div class="field">
             <label for="hw-suburb">Suburb</label>
             <input type="text" id="hw-suburb" name="suburb" required list="suburbs" placeholder="Start typing your suburb">
             <span class="hint">We cover Johannesburg and Pretoria. Pick your suburb from the list. If it is not listed, type it and choose your area below.</span>
@@ -401,8 +409,9 @@
             <span>I agree that Found Repairs may share my details with up to two contractors for this request and send me SMS updates about it, as set out in the <a href="privacy.html">privacy policy</a>.</span>
           </label>
           <div class="notice ok" id="hw-success">
-            Request received. It has gone straight to vetted contractors who serve your area, and the first to accept will contact you directly. We SMS you a link to track your request.
+            Request received. It has gone straight to vetted contractors who serve your area, and the first to accept will contact you directly. 
           </div>
+          <div class="notice ok" id="hw-track"></div>
           <div class="notice err" id="hw-error">The request did not go through. Try again, or call us on 079 405 2390.</div>
           <button type="submit" class="btn btn-primary">Send request</button>
         </form>
@@ -445,6 +454,11 @@
             </div>
           </div>
           <div class="field">
+            <label for="hire-email">Email</label>
+            <input type="email" id="hire-email" name="email" required autocomplete="email" placeholder="you@example.com">
+            <span class="hint">We email you a link to follow your request.</span>
+          </div>
+          <div class="field">
             <label for="hire-address">Site or event suburb</label>
             <input type="text" id="hire-address" name="address" required placeholder="e.g. Florida, Roodepoort">
           </div>
@@ -483,6 +497,7 @@
             <span>I agree that Found Repairs may share my details with up to two hire companies for this request and send me SMS updates about it, as set out in the <a href="privacy.html">privacy policy</a>.</span>
           </label>
           <div class="notice ok" id="hire-success">Request received. It has gone straight to hire companies that serve your area, and the first to accept will contact you directly.</div>
+          <div class="notice ok" id="hire-track"></div>
           <div class="notice err" id="hire-error">The request did not go through. Try again, or call us on 079 405 2390.</div>
           <button type="submit" class="btn btn-primary">Send hire request</button>
         </form>
@@ -692,6 +707,17 @@
       if (q.get('suburb')) { document.getElementById('hw-suburb').value = q.get('suburb'); matchArea(); }
     })();
 
+    function newTrackKey() {
+      const a = 'abcdefghijkmnpqrstuvwxyz23456789', r = new Uint32Array(10); crypto.getRandomValues(r);
+      return Array.from(r, x => a[x % 32]).join('');
+    }
+    function showTrack(boxId, key) {
+      const url = 'https://www.foundrepairs.co.za/t?' + key;
+      const box = document.getElementById(boxId);
+      box.innerHTML = '<strong>Your tracking link</strong><br>We have also emailed you this link. Use it to follow your request:<br><a href="' + url + '">foundrepairs.co.za/t?' + key + '</a> <button type="button" class="btn btn-quiet copy">Copy link</button><br><span class="hint">Lost it? Go to Track your request on this site and enter your email or phone number.</span>';
+      box.querySelector('.copy').onclick = e => { navigator.clipboard && navigator.clipboard.writeText(url); e.target.textContent = 'Copied'; };
+      box.style.display = 'block';
+    }
     function source() {
       const q = new URLSearchParams(location.search);
       return q.get('src') || q.get('utm_source') || document.referrer || 'direct';
@@ -723,18 +749,21 @@
       if (service === 'Plumbing' && plumbSel.value !== 'General') service = 'Plumbing - ' + plumbSel.value;
 
       const issue = this.issue.value + ' [source: ' + source() + ']';
+      const trackKey = newTrackKey();
       const payload = { data: { fields: [
         { label: 'What is your full name?', type: 'INPUT_TEXT', value: this.name.value },
         { label: 'What is your contact number?', type: 'INPUT_TEXT', value: this.phone.value },
+        { label: 'What is your email?', type: 'INPUT_TEXT', value: this.email.value },
         { label: 'Which suburb are you in?', type: 'INPUT_TEXT', value: suburbWithRegion(this.suburb.value) },
         { label: 'What service are you looking for?', type: 'MULTIPLE_CHOICE', value: ['opt1'], options: [{ id: 'opt1', text: service }] },
         { label: 'Briefly describe what you need help with', type: 'INPUT_TEXT', value: issue },
-        { label: 'How urgent is this?', type: 'MULTIPLE_CHOICE', value: ['opt2'], options: [{ id: 'opt2', text: this.urgency.value }] }
+        { label: 'How urgent is this?', type: 'MULTIPLE_CHOICE', value: ['opt2'], options: [{ id: 'opt2', text: this.urgency.value }] },
+        { label: 'Tracking key', type: 'INPUT_TEXT', value: trackKey }
       ] } };
 
       try {
         await send(HOMEOWNER_HOOK, payload);
-        show('hw-success', 'hw-error', true);
+        show('hw-success', 'hw-error', true); showTrack('hw-track', trackKey);
         this.reset(); togglePlumb();
       } catch { show('hw-success', 'hw-error', false); }
       btn.textContent = 'Send request'; btn.disabled = false;
@@ -752,16 +781,19 @@
       if (!check(this)) return;
       const btn = this.querySelector('button[type=submit]');
       btn.textContent = 'Sending...'; btn.disabled = true;
+      const trackKey = newTrackKey();
       const detail = this.units.value + ' x ' + this.equipment.value + ', ' + this.startDate.value + ' to ' + this.endDate.value + ' [source: ' + source() + ']';
       const payload = { data: { fields: [
         { label: 'What is your full name?', type: 'INPUT_TEXT', value: this.name.value },
         { label: 'What is your contact number?', type: 'INPUT_TEXT', value: this.whatsapp.value },
+        { label: 'What is your email?', type: 'INPUT_TEXT', value: this.email.value },
         { label: 'Which suburb are you in?', type: 'INPUT_TEXT', value: this.address.value + ', ' + this.area.value },
         { label: 'What service are you looking for?', type: 'MULTIPLE_CHOICE', value: ['opt1'], options: [{ id: 'opt1', text: 'Portable Toilet Hire' }] },
         { label: 'Briefly describe what you need help with', type: 'INPUT_TEXT', value: detail },
-        { label: 'How urgent is this?', type: 'MULTIPLE_CHOICE', value: ['opt2'], options: [{ id: 'opt2', text: 'Starts ' + this.startDate.value }] }
+        { label: 'How urgent is this?', type: 'MULTIPLE_CHOICE', value: ['opt2'], options: [{ id: 'opt2', text: 'Starts ' + this.startDate.value }] },
+        { label: 'Tracking key', type: 'INPUT_TEXT', value: trackKey }
       ] } };
-      try { await send(HOMEOWNER_HOOK, payload); show('hire-success', 'hire-error', true); this.reset(); }
+      try { await send(HOMEOWNER_HOOK, payload); show('hire-success', 'hire-error', true); showTrack('hire-track', trackKey); this.reset(); }
       catch { show('hire-success', 'hire-error', false); }
       btn.textContent = 'Send hire request'; btn.disabled = false;
     });
