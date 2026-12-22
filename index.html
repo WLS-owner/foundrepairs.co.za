@@ -52,6 +52,10 @@
     .nav-logo img { height: 48px; display: block; }
     nav ul { list-style: none; display: flex; gap: 28px; align-items: center; }
     nav ul a { font-size: 15px; color: var(--mid); text-decoration: none; }
+    nav ul a { white-space: nowrap; }
+    nav .sm { display: none; }
+    @media (max-width: 600px) { nav .lg { display: none; } nav .sm { display: inline; } nav ul { gap: 12px; } }
+    @media (max-width: 1180px) { nav ul { gap: 18px; } nav ul li.nav-hide-md { display: none; } }
     nav ul a:hover { color: var(--ink); }
     .nav-cta {
       background: var(--blue); color: var(--white) !important;
@@ -236,12 +240,12 @@
       <a href="#" class="nav-logo"><img src="logo.png" alt="Found Repairs"></a>
       <ul>
         <li><a href="#services">Services</a></li>
-        <li><a href="#hire">Toilet hire</a></li>
+        <li class="nav-hide-md"><a href="#hire">Toilet hire</a></li>
         <li><a href="#contractors">For contractors</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li class="nav-login"><a href="track.html">Track a request</a></li>
-        <li class="nav-login"><a href="account.html">Contractor login</a></li>
-        <li><a href="#request" class="nav-cta">Request a contractor</a></li>
+        <li class="nav-hide-md"><a href="#contact">Contact</a></li>
+        <li class="nav-login"><a href="track.html"><span class="lg">Track a request</span><span class="sm">Track</span></a></li>
+        <li class="nav-login"><a href="account.html"><span class="lg">Contractor login</span><span class="sm">Contractors</span></a></li>
+        <li><a href="#request" class="nav-cta"><span class="lg">Request a contractor</span><span class="sm">Request</span></a></li>
       </ul>
     </div>
   </nav>
