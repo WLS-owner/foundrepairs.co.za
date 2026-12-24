@@ -130,7 +130,7 @@
         </div>
         <div class="field">
           <label for="v-avg">On average, what does a client pay you for a typical job?</label>
-          <input id="v-avg" name="avgJobValue" type="number" min="0" step="50" required placeholder="Amount in rand, e.g. 4500">
+          <input id="v-avg" name="avgJobValue" type="number" min="0" step="1" required placeholder="Amount in rand, e.g. 4500">
         </div>
 
         <h2>How you work</h2>
@@ -227,7 +227,6 @@
     const f = document.getElementById('vet-form');
     if (q.get('email')) { f.email.value = q.get('email'); f.email.readOnly = true; }
     else { document.querySelector('.card').innerHTML = '<p>Open this page from the link in your Found Repairs email. If you have not applied yet, <a href="index.html#contractors">apply here</a>.</p>'; }
-    if (q.get('b')) f.businessName.value = q.get('b');
     const svcBoxes = () => Array.from(f.querySelectorAll('input[name=svc]'));
     const chosen = () => svcBoxes().filter(b => b.checked).map(b => b.value);
     if (q.get('s')) { const pre = q.get('s').split(',').map(x => x.trim()); svcBoxes().forEach(b => b.checked = pre.includes(b.value)); }
