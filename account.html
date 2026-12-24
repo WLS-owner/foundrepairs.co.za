@@ -43,6 +43,7 @@ input[readonly]{background:#F4F6F9;color:#56637A}
   <h1 id="title">My account</h1>
   <p id="statusLine"></p>
   <div class="bal"><div><div class="small">Credit balance</div><strong id="bal">R0</strong></div><a class="btn orange" id="topup" href="#">Load credit</a></div>
+  <p><button class="btn" id="pdfBtn" type="button">Resend terms PDF</button> <span id="pdfMsg" class="small"></span></p>
   <p class="small">Credit pays for leads automatically when your balance covers the price.</p>
 
   <h2>Business details</h2>
@@ -68,8 +69,8 @@ input[readonly]{background:#F4F6F9;color:#56637A}
 </section>
 
 <section id="bad" class="hidden">
-  <h1>This link has expired</h1>
-  <p>Request a new link to open your account.</p>
+  <h1>This link does not work</h1>
+  <p>The link is not valid. Request a new link to open your account.</p>
   <a class="btn" href="account.html">Get a new link</a>
 </section>
 </div>
@@ -117,6 +118,15 @@ if (!e || !k) {
       tick('svc', d.service); tick('area', d.area);
     })
     .catch(() => $('bad').classList.remove('hidden'));
+  $('pdfBtn').addEventListener('click', async () => {
+    $('pdfBtn').disabled = true; $('pdfMsg').textContent = 'Sending...';
+    try {
+      const r = await fetch(BASE + 'account-pdf', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ e, k }) });
+      const d = await r.json();
+      $('pdfMsg').textContent = d.ok ? 'Sent to your email.' : 'Could not send. Try again, or email info@foundrepairs.co.za.';
+    } catch { $('pdfMsg').textContent = 'Could not send. Try again, or email info@foundrepairs.co.za.'; }
+    $('pdfBtn').disabled = false;
+  });
   $('saveBtn').addEventListener('click', async () => {
     show('saveOk', undefined, false); show('saveErr', undefined, false);
     const svc = checked('svc'), area = checked('area');
