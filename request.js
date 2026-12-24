@@ -44,6 +44,34 @@
     if (!d) return false;
     return Number(d.querySelector('input').value) === Number(d.dataset.sum);
   }
+  const SIZE_EXAMPLES = {
+    'Water backup': { Small: 'A pump or tank needs repair, or the tank needs cleaning.', Big: 'A borehole, or a JoJo tank with a booster pump, is needed.' },
+    'Roofing': { Small: 'A leak from a few tiles or one flashing, in one spot.', Big: 'Leaks in several places, or the roof needs re-sheeting or replacing.' },
+    'Electrical': { Small: 'One plug, switch or breaker is faulty, or the gate motor or electric fence has a fault.', Big: 'A whole room needs rewiring, or the DB board needs replacing.' },
+    'Security': { Small: 'One camera, sensor or intercom added to an existing system.', Big: 'A new CCTV or alarm system, or a monthly armed response subscription.' },
+    'Plumbing': { Small: 'One drain, one blocked sink, or one tap or cistern.', Big: 'A geyser replacement, a room re-piped, a sewer line, or a burst pipe that has damaged the ceiling or walls.' },
+    'Pool': { Small: 'A one-off clean or a weekly service.', Big: 'Re-tiling, re-plastering or a full renovation.' },
+    'Cleaning': { Small: 'One bathroom or one flat.', Big: 'A full house, a commercial space, or a deep clean after renovation.' }
+  };
+  function addSize(f) {
+    if (f.dataset.kind === 'hire' || f.querySelector('[data-size]')) return;
+    const ex = SIZE_EXAMPLES[f.dataset.service]; if (!ex) return;
+    const d = document.createElement('fieldset');
+    d.className = 'field'; d.dataset.size = '1';
+    d.innerHTML = '<legend>How big is the job?</legend>' +
+      '<label><input type="radio" name="jobSize" value="Small" required> Small. ' + ex.Small + '</label><br>' +
+      '<label><input type="radio" name="jobSize" value="Big" required> Big. ' + ex.Big + '</label>';
+    f.querySelector('button[type=submit]').before(d);
+  }
+  function sizeOf(f) {
+    if (f.dataset.kind === 'hire') {
+      const days = (new Date(f.endDate.value) - new Date(f.startDate.value)) / 86400000 + 1;
+      return days >= 28 ? 'Big' : 'Small';
+    }
+    const r = f.querySelector('input[name=jobSize]:checked');
+    return r ? r.value : '';
+  }
+  addSize(form);
   addHuman(form);
   const key = () => { const a = 'abcdefghijkmnpqrstuvwxyz23456789', r = new Uint32Array(10); crypto.getRandomValues(r); return Array.from(r, x => a[x % 32]).join(''); };
   const source = () => { const q = new URLSearchParams(location.search); return form.dataset.page + ' page, ' + (q.get('src') || q.get('utm_source') || document.referrer || 'direct'); };
@@ -56,6 +84,7 @@
     btn.textContent = 'Sending...'; btn.disabled = true;
     let service = form.dataset.service;
     if (form.jobType && form.jobType.value !== 'General') service += ' - ' + form.jobType.value;
+    const size = sizeOf(form); if (size) service += ' - ' + size;
     const h = look[form.suburb.value.trim().toLowerCase()];
     const suburb = (h ? h[0] : form.suburb.value.trim()) + ', ' + form.area.value;
     const issue = (hire ? form.units.value + ' x ' + form.equipment.value + ', ' + form.startDate.value + ' to ' + form.endDate.value : form.issue.value) + ' [source: ' + source() + ']';
