@@ -261,7 +261,7 @@
       <div>
         <div class="hero-area">Johannesburg and Pretoria</div>
         <h1>One form. A vetted local contractor calls you. We check that they did.</h1>
-        <p class="lead">Stop phoning around and waiting for people who never call back. Tell us the job once. A maximum of two checked contractors in your area get your number. It is free, and you can follow it online.</p>
+        <p class="lead">Stop phoning around and waiting for people who never call back. Tell us the job once. A maximum of two checked contractors in the area get the client's number. It is free, and you can follow it online.</p>
         <div class="hero-actions">
           <a href="#request" class="btn btn-primary">Request a contractor</a>
           <a href="#services" class="btn btn-quiet">See services</a>
@@ -272,18 +272,28 @@
         <ol>
           <li><strong>Send your request</strong>Two minutes: the job, your suburb, how soon.</li>
           <li><strong>We match you</strong>We show the job to vetted contractors who serve your suburb. Only the first two to accept get your number.</li>
-          <li><strong>A contractor contacts you</strong>You get their name and number by SMS. You agree the price directly with them.</li>
+          <li><strong>A contractor contacts the client</strong>The client gets the contractor's name and number by SMS. They agree the price directly with the contractor.</li>
           <li><strong>We follow up</strong>The next day we ask if they called. If they did not, we chase them, then offer your job to someone else.</li>
         </ol>
       </div>
     </div>
   </header>
 
+  <section id="agents">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>For estate agents and body corporates</h2>
+        <p>Send a repair once for a tenant or an owner. A checked contractor contacts them, and you get one tracking link per job instead of chasing people.</p>
+      </div>
+      <a href="#request" class="btn btn-primary">Send a request</a>
+    </div>
+  </section>
+
   <section id="services">
     <div class="wrap">
       <div class="section-head">
         <h2>What we cover</h2>
-        <p>Free for clients. You only deal with contractors who work in your area.</p>
+        <p>Free for homeowners, agents and body corporates. Contractors are matched to the area of the job.</p>
       </div>
       <div class="services">
         <div class="service">
@@ -293,7 +303,7 @@
         </div>
         <div class="service">
           <h3>Security</h3>
-          <p>Electric fencing, CCTV, alarms, beams and gate motors, installed and repaired.</p>
+          <p>Electric fencing, CCTV, alarms and beams, installed for homes, rental properties and body corporate buildings.</p>
           <a href="?service=security#request">Request security</a> <a href="security.html" class="more">Prices and FAQs</a>
         </div>
         <div class="service">
@@ -406,6 +416,10 @@
               <option value="Emergency">Emergency: burst pipe, burst geyser or no water</option>
               <option value="Geyser replacement">Geyser replacement</option>
             </select>
+          </div>
+          <div class="field hidden" id="hw-size-field">
+            <label>How big is the job?</label>
+            <div id="hw-size-options"></div>
           </div>
           <div class="field">
             <label for="hw-issue">What needs doing?</label>
@@ -690,6 +704,27 @@
     const plumbSel = document.getElementById('hw-plumb-type');
     const urgencySel = document.getElementById('hw-urgency');
 
+    const SIZE_EXAMPLES = {
+      'Water backup': { Small: 'A pump or tank needs repair, or the tank needs cleaning.', Big: 'A borehole, or a JoJo tank with a booster pump, is needed.' },
+      'Roofing': { Small: 'A leak from a few tiles or one flashing, in one spot.', Big: 'Leaks in several places, or the roof needs re-sheeting or replacing.' },
+      'Electrical': { Small: 'One plug, switch or breaker is faulty, or the gate motor or electric fence has a fault.', Big: 'A whole room needs rewiring, or the DB board needs replacing.' },
+      'Security': { Small: 'One camera, sensor or intercom added to an existing system.', Big: 'A new CCTV or alarm system, or a monthly armed response subscription.' },
+      'Plumbing': { Small: 'One drain, one blocked sink, or one tap or cistern.', Big: 'A geyser replacement, a room re-piped, a sewer line, or a burst pipe that has damaged the ceiling or walls.' },
+      'Pool': { Small: 'A one-off clean or a weekly service.', Big: 'Re-tiling, re-plastering or a full renovation.' },
+      'Cleaning': { Small: 'One bathroom or one flat.', Big: 'A full house, a commercial space, or a deep clean after renovation.' }
+    };
+    const sizeField = document.getElementById('hw-size-field');
+    const sizeOptions = document.getElementById('hw-size-options');
+    function toggleSize() {
+      const ex = SIZE_EXAMPLES[serviceSel.value];
+      sizeField.classList.toggle('hidden', !ex);
+      if (!ex) { sizeOptions.innerHTML = ''; return; }
+      sizeOptions.innerHTML = ['Small', 'Big'].map(sz =>
+        '<label class="size-opt"><input type="radio" name="jobSize" value="' + sz + '"> <strong>' + sz + '.</strong> ' + ex[sz] + '</label>'
+      ).join('');
+    }
+    const chosenSize = () => { const r = document.querySelector('#hw-size-options input[name=jobSize]:checked'); return r ? r.value : ''; };
+
     const issueBox = document.getElementById('hw-issue');
     const EXAMPLES = {
       'default': 'tank installation, roof leak, burst geyser',
@@ -710,6 +745,7 @@
     }
     function togglePlumb() {
       plumbField.classList.toggle('hidden', serviceSel.value !== 'Plumbing');
+      toggleSize();
       setExample();
     }
     serviceSel.addEventListener('change', togglePlumb);
@@ -781,11 +817,13 @@
       if (!hd || Number(hf.querySelector('#human-check-home').value) !== Number(hd.dataset.sum)) { e.preventDefault(); alert('Please answer the quick check to send.'); return; }
       e.preventDefault();
       if (!check(this)) return;
+      if (!sizeField.classList.contains('hidden') && !chosenSize()) { alert('Please choose whether the job is small or big.'); return; }
       const btn = this.querySelector('button[type=submit]');
       btn.textContent = 'Sending...'; btn.disabled = true;
 
       let service = this.service.value;
       if (service === 'Plumbing' && plumbSel.value !== 'General') service = 'Plumbing - ' + plumbSel.value;
+      if (chosenSize()) service += ' - ' + chosenSize();
 
       const issue = this.issue.value + ' [source: ' + source() + ']';
       const trackKey = newTrackKey();
