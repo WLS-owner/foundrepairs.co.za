@@ -56,11 +56,12 @@
   function addSize(f) {
     if (f.dataset.kind === 'hire' || f.querySelector('[data-size]')) return;
     const ex = SIZE_EXAMPLES[f.dataset.service]; if (!ex) return;
-    const d = document.createElement('fieldset');
+    const d = document.createElement('div');
     d.className = 'field'; d.dataset.size = '1';
-    d.innerHTML = '<legend>How big is the job?</legend>' +
-      '<label><input type="radio" name="jobSize" value="Small" required> Small. ' + ex.Small + '</label><br>' +
-      '<label><input type="radio" name="jobSize" value="Big" required> Big. ' + ex.Big + '</label>';
+    d.innerHTML = '<label for="rq-size">How big is the job?</label>' +
+      '<select id="rq-size" name="jobSize" required><option value="" disabled selected>Choose small or big</option><option value="Small">Small</option><option value="Big">Big</option></select>' +
+      '<span class="hint"><strong>Small:</strong> ' + ex.Small + '</span>' +
+      '<span class="hint"><strong>Big:</strong> ' + ex.Big + '</span>';
     f.querySelector('button[type=submit]').before(d);
   }
   function sizeOf(f) {
@@ -68,8 +69,8 @@
       const days = (new Date(f.endDate.value) - new Date(f.startDate.value)) / 86400000 + 1;
       return days >= 28 ? 'Big' : 'Small';
     }
-    const r = f.querySelector('input[name=jobSize]:checked');
-    return r ? r.value : '';
+    const v = f.jobSize ? f.jobSize.value : '';
+    return v;
   }
   addSize(form);
   addHuman(form);

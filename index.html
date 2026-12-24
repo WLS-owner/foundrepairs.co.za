@@ -638,6 +638,7 @@
         <li><small>Clients</small><a href="mailto:info@foundrepairs.co.za">info@foundrepairs.co.za</a></li>
         <li><small>Contractors</small><a href="mailto:leads@foundrepairs.co.za">leads@foundrepairs.co.za</a></li>
         <li><small>Phone</small><a href="tel:+27794052390">079 405 2390</a></li>
+        <li><small>WhatsApp</small><a href="https://wa.me/27823551659">082 355 1659</a></li>
         <li><small>Track a request</small><a href="track.html">Track your request</a></li>
         <li><small>Area</small><span>Johannesburg and Pretoria, Gauteng</span></li>
       </ul>
@@ -653,7 +654,7 @@
   </footer>
 
   <script>
-    const WA_NUMBER = '27794052390';
+    const WA_NUMBER = '27823551659';
     const HOMEOWNER_HOOK = 'https://n8n-production-2b2a5.up.railway.app/webhook/473c1955-7329-484b-8791-8c4723759ab3';
     const HIRE_HOOK = 'https://n8n-production-2b2a5.up.railway.app/webhook/d56c435f-21e7-4173-a046-d35eb29952df';
     const CONTRACTOR_HOOK = 'https://n8n-production-2b2a5.up.railway.app/webhook/290d63db-414e-47b3-a093-ed2040de4353';
@@ -719,11 +720,11 @@
       const ex = SIZE_EXAMPLES[serviceSel.value];
       sizeField.classList.toggle('hidden', !ex);
       if (!ex) { sizeOptions.innerHTML = ''; return; }
-      sizeOptions.innerHTML = ['Small', 'Big'].map(sz =>
-        '<label class="size-opt"><input type="radio" name="jobSize" value="' + sz + '"> <strong>' + sz + '.</strong> ' + ex[sz] + '</label>'
-      ).join('');
+      sizeOptions.innerHTML = '<select id="hw-size" name="jobSize" required><option value="" disabled selected>Choose small or big</option><option value="Small">Small</option><option value="Big">Big</option></select>' +
+        '<span class="hint size-hint"><strong>Small:</strong> ' + ex.Small + '</span>' +
+        '<span class="hint size-hint"><strong>Big:</strong> ' + ex.Big + '</span>';
     }
-    const chosenSize = () => { const r = document.querySelector('#hw-size-options input[name=jobSize]:checked'); return r ? r.value : ''; };
+    const chosenSize = () => { const v = (document.getElementById('hw-size') || {}).value || ''; return v; };
 
     const issueBox = document.getElementById('hw-issue');
     const EXAMPLES = {
