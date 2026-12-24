@@ -72,6 +72,7 @@
           <div class="field">
             <label for="v-wa">WhatsApp number (if you use WhatsApp)</label>
             <input id="v-wa" name="whatsapp" type="tel" placeholder="082 000 0000">
+            <label class="consent" style="margin-top:8px"><input type="checkbox" id="v-wa-same"> <span>My WhatsApp is the same as my phone number</span></label>
           </div>
         </div>
         <div class="row">
@@ -87,21 +88,6 @@
               <label><input type="checkbox" name="svc" value="Cleaning"> Cleaning</label>
               <label><input type="checkbox" name="svc" value="Portable Toilet Hire"> Portable toilet hire</label>
             </div>
-          </div>
-          <div class="field" style="width:100%">
-            <label>Which jobs do you want more of? Tick as many as you like.</label>
-            <div class="svc-list" id="v-want">
-              <label><input type="checkbox" name="wantJob" value="Water backup"> Water backup</label>
-              <label><input type="checkbox" name="wantJob" value="Security"> Security</label>
-              <label><input type="checkbox" name="wantJob" value="Roofing"> Roofing</label>
-              <label><input type="checkbox" name="wantJob" value="Plumbing"> Plumbing</label>
-              <label><input type="checkbox" name="wantJob" value="Electrical"> Electrical</label>
-              <label><input type="checkbox" name="wantJob" value="Pool"> Pool</label>
-              <label><input type="checkbox" name="wantJob" value="Cleaning"> Cleaning</label>
-              <label><input type="checkbox" name="wantJob" value="Portable Toilet Hire"> Portable toilet hire</label>
-            </div>
-            <label for="v-want-other" style="margin-top:12px">Describe any specific jobs you want (optional)</label>
-            <input type="text" id="v-want-other" name="wantOther" placeholder="For example: geyser replacements in Sandton, roof leaks on double-storey houses"></div>
           </div>
           <div class="field">
             <label for="v-years">Years trading</label>
@@ -196,6 +182,29 @@
           </select>
         </div>
 
+        <div class="field">
+          <label>Which jobs do you want more of? Tick as many as you like.</label>
+          <div class="svc-list" id="v-want">
+              <label><input type="checkbox" name="wantJob" value="Geyser replacement"> Geyser replacement</label>
+              <label><input type="checkbox" name="wantJob" value="Emergency plumbing"> Burst pipe or emergency plumbing</label>
+              <label><input type="checkbox" name="wantJob" value="Blocked drains"> Blocked drains and sewer</label>
+              <label><input type="checkbox" name="wantJob" value="Borehole and JoJo tanks"> Borehole or JoJo tank installation</label>
+              <label><input type="checkbox" name="wantJob" value="Water pump repair"> Water pump or tank repair</label>
+              <label><input type="checkbox" name="wantJob" value="Roof leak repair"> Roof leak repair</label>
+              <label><input type="checkbox" name="wantJob" value="Roof replacement"> Full roof or re-sheeting</label>
+              <label><input type="checkbox" name="wantJob" value="Security installation"> Camera or alarm installation</label>
+              <label><input type="checkbox" name="wantJob" value="Electrical faults"> Electrical faults or DB boards</label>
+              <label><input type="checkbox" name="wantJob" value="Pool renovation"> Pool renovation or re-tiling</label>
+              <label><input type="checkbox" name="wantJob" value="Pool service"> Weekly pool service</label>
+              <label><input type="checkbox" name="wantJob" value="Commercial cleaning"> Commercial cleaning</label>
+              <label><input type="checkbox" name="wantJob" value="Deep clean"> House deep clean after renovation</label>
+              <label><input type="checkbox" name="wantJob" value="Toilet hire events"> Toilet hire for events</label>
+              <label><input type="checkbox" name="wantJob" value="Toilet hire long term"> Toilet hire on site for a month or more</label>
+          </div>
+          <label for="v-want-other" style="margin-top:12px">Describe any other jobs you want (optional)</label>
+          <input type="text" id="v-want-other" name="wantOther" placeholder="For example: geyser replacements in Sandton">
+        </div>
+
         <label class="consent">
           <input type="checkbox" id="v-consent" required>
           <span>I confirm the information is true, and Found Repairs may check it and store it under its <a href="privacy.html">privacy policy</a>.</span>
@@ -255,9 +264,28 @@
       });
     }
 
+    const phoneIn = document.getElementById('v-phone'), waIn = document.getElementById('v-wa'), waSame = document.getElementById('v-wa-same');
+    function syncWa() { if (waSame.checked) { waIn.value = phoneIn.value; waIn.readOnly = true; } else { waIn.readOnly = false; } }
+    phoneIn.addEventListener('input', () => { if (waSame.checked || !waIn.value.trim()) { waSame.checked = true; syncWa(); } });
+    waSame.addEventListener('change', () => {
+      if (waSame.checked && !phoneIn.value.trim()) { alert('Enter your phone number first.'); waSame.checked = false; return; }
+      if (!waSame.checked) waIn.value = '';
+      syncWa();
+    });
+    waIn.addEventListener('input', () => { if (waSame.checked && waIn.value !== phoneIn.value) { waSame.checked = false; waIn.readOnly = false; } });
+
     f.addEventListener('submit', async e => {
       e.preventDefault();
-      if (!f.checkValidity()) { f.reportValidity(); return; }
+      if (!f.checkValidity()) {
+        const bad = f.querySelector(':invalid');
+        const lab = bad && bad.closest('.field') ? bad.closest('.field').querySelector('label') : null;
+        const err = document.getElementById('v-err');
+        err.textContent = 'Please fill in: ' + (lab ? lab.textContent.trim() : 'the highlighted field') + '.';
+        err.style.display = 'block';
+        if (bad) { bad.scrollIntoView({ behavior: 'smooth', block: 'center' }); bad.focus(); }
+        return;
+      }
+      if (!waIn.value.trim()) waIn.value = phoneIn.value;
       if (!chosen().length) { alert('Tick at least one service you offer.'); return; }
       const btn = f.querySelector('button'); btn.textContent = 'Uploading...'; btn.disabled = true;
 
@@ -273,12 +301,11 @@
       try {
         const res = await fetch(HOOK, { method: 'POST', body: fd });
         if (!res.ok) throw new Error();
-        document.getElementById('v-ok').style.display = 'block';
-        document.getElementById('v-err').style.display = 'none';
-        f.querySelectorAll('input,select').forEach(x => x.disabled = true);
-        btn.classList.add('hidden');
+        window.location.href = 'vetting-received.html';
       } catch {
-        document.getElementById('v-err').style.display = 'block';
+        const err = document.getElementById('v-err');
+        err.textContent = 'Upload failed. Check your connection and try again, or email info@foundrepairs.co.za.';
+        err.style.display = 'block';
         btn.textContent = 'Submit for verification'; btn.disabled = false;
       }
     });
