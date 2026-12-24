@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Found Repairs | Vetted home repair contractors in Johannesburg and Pretoria</title>
-  <meta name="description" content="Water backup, security, roofing, pool, plumbing, electrical and cleaning contractors in Johannesburg and Pretoria. Submit one request and a vetted local contractor contacts you.">
+  <title>Found Repairs | Home and property servicing in Gauteng</title>
+  <meta name="description" content="Homeowners, estate agents and body corporates: fill in one free form and a vetted local contractor calls you. Plumbing, roofing, electrical, security, pools and more.">
+  <link rel="canonical" href="https://www.foundrepairs.co.za/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Found Repairs", "url": "https://www.foundrepairs.co.za/", "logo": "https://www.foundrepairs.co.za/logo.png", "telephone": "+27794052390", "email": "info@foundrepairs.co.za", "areaServed": ["Johannesburg", "Pretoria", "Centurion"], "parentOrganization": {"@type": "Organization", "name": "The Found Group (Pty) Ltd"}}</script>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -231,6 +233,10 @@
     @media (max-width: 360px) {
       .services { grid-template-columns: 1fr; }
     }
+    .service .more { display: block; margin-top: 6px; font-size: 13px; font-weight: 500; color: var(--mid); }
+    .ticks { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 10px; }
+    .ticks li { padding-left: 26px; position: relative; font-size: 15px; }
+    .ticks li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 12px; height: 6px; border-left: 3px solid var(--orange); border-bottom: 3px solid var(--orange); transform: rotate(-45deg); }
   </style>
 </head>
 <body>
@@ -254,8 +260,8 @@
     <div class="wrap hero-grid">
       <div>
         <div class="hero-area">Johannesburg and Pretoria</div>
-        <h1>One request. A vetted local contractor calls you.</h1>
-        <p class="lead">Water backup, security, roofing, pool, plumbing, electrical and cleaning work. Tell us what you need and we send it to a maximum of two checked contractors in your area. No spam, no call centre.</p>
+        <h1>One form. A vetted local contractor calls you. We check that they did.</h1>
+        <p class="lead">Stop phoning around and waiting for people who never call back. Tell us the job once. A maximum of two checked contractors in your area get your number. It is free, and you can follow it online.</p>
         <div class="hero-actions">
           <a href="#request" class="btn btn-primary">Request a contractor</a>
           <a href="#services" class="btn btn-quiet">See services</a>
@@ -265,8 +271,9 @@
         <h2>How it works</h2>
         <ol>
           <li><strong>Send your request</strong>Two minutes: the job, your suburb, how soon.</li>
-          <li><strong>We match you</strong>Your request goes straight to up to two vetted contractors who serve your suburb.</li>
-          <li><strong>A contractor contacts you</strong>Contractors are asked to call within 2 hours. You agree the quote directly with them.</li>
+          <li><strong>We match you</strong>We show the job to vetted contractors who serve your suburb. Only the first two to accept get your number.</li>
+          <li><strong>A contractor contacts you</strong>You get their name and number by SMS. You agree the price directly with them.</li>
+          <li><strong>We follow up</strong>The next day we ask if they called. If they did not, we chase them, then offer your job to someone else.</li>
         </ol>
       </div>
     </div>
@@ -276,48 +283,48 @@
     <div class="wrap">
       <div class="section-head">
         <h2>What we cover</h2>
-        <p>Free for homeowners. You only deal with contractors who work in your area.</p>
+        <p>Free for clients. You only deal with contractors who work in your area.</p>
       </div>
       <div class="services">
         <div class="service">
           <h3>Water backup</h3>
           <p>JoJo tanks, pumps, filtration and boreholes. Keep water running through municipal outages.</p>
-          <a href="?service=water-backup#request">Request water backup</a>
+          <a href="?service=water-backup#request">Request water backup</a> <a href="water-backup.html" class="more">Prices and FAQs</a>
         </div>
         <div class="service">
           <h3>Security</h3>
           <p>Electric fencing, CCTV, alarms, beams and gate motors, installed and repaired.</p>
-          <a href="?service=security#request">Request security</a>
+          <a href="?service=security#request">Request security</a> <a href="security.html" class="more">Prices and FAQs</a>
         </div>
         <div class="service">
           <h3>Roofing</h3>
           <p>Leak repairs, waterproofing, gutters and roof replacements before and during the rains.</p>
-          <a href="?service=roofing#request">Request roofing</a>
+          <a href="?service=roofing#request">Request roofing</a> <a href="roofing.html" class="more">Prices and FAQs</a>
         </div>
         <div class="service">
           <h3>Plumbing</h3>
-          <p>Burst pipes, geysers, leaks and blockages. Emergencies go to plumbers who take same-day call-outs.</p>
-          <a href="?service=plumbing#request">Request plumbing</a>
+          <p>Burst pipes, <a href="geyser-replacement.html">geysers</a>, leaks and blockages. Emergencies go to plumbers who take same-day call-outs.</p>
+          <a href="?service=plumbing#request">Request plumbing</a> <a href="plumber.html" class="more">Prices and FAQs</a>
         </div>
         <div class="service">
           <h3>Electrical</h3>
           <p>Faults, tripping power, wiring, DB boards, lights and plugs, and certificates of compliance.</p>
-          <a href="?service=electrical#request">Request an electrician</a>
+          <a href="?service=electrical#request">Request an electrician</a> <a href="electrician.html" class="more">Prices and FAQs</a>
         </div>
         <div class="service">
           <h3>Cleaning</h3>
           <p>Deep cleans, move-in and move-out cleans, carpets and upholstery, and after-builders cleaning.</p>
-          <a href="?service=cleaning#request">Request cleaning</a>
+          <a href="?service=cleaning#request">Request cleaning</a> <a href="cleaning.html" class="more">Prices and FAQs</a>
         </div>
         <div class="service">
           <h3>Pool</h3>
           <p>Pump and filter repairs, green pool recovery, leaks and monthly servicing.</p>
-          <a href="?service=pool#request">Request pool work</a>
+          <a href="?service=pool#request">Request pool work</a> <a href="pool.html" class="more">Prices and FAQs</a>
         </div>
         <div class="service">
           <h3>Portable toilet hire</h3>
           <p>For building sites, events and functions. Delivery, servicing and collection.</p>
-          <a href="#hire">Request toilet hire</a>
+          <a href="#hire">Request toilet hire</a> <a href="portable-toilet-hire.html" class="more">Prices and FAQs</a>
         </div>
       </div>
     </div>
@@ -327,7 +334,13 @@
     <div class="wrap form-grid">
       <div class="form-intro">
         <h2>Request a contractor</h2>
-        <p>We send your request to a maximum of two vetted contractors who serve your suburb. They contact you directly to quote.</p>
+        <p>Free for clients. It takes about two minutes.</p>
+        <ul class="ticks">
+          <li>Your number goes to a maximum of two contractors who take your job</li>
+          <li>You get their name and number by SMS before they call</li>
+          <li>You can see the status of your request online at any time</li>
+          <li>You rate the work, and low ratings get contractors paused</li>
+        </ul>
       </div>
       <div class="card">
         <form id="homeowner-form-el" novalidate>
@@ -416,7 +429,7 @@
             Request received. It has gone straight to vetted contractors who serve your area, and the first to accept will contact you directly. 
           </div>
           <div class="notice ok" id="hw-track"></div>
-          <div class="notice err" id="hw-error">The request did not go through. Try again, or call us on 079 405 2390.</div>
+          <div class="notice err" id="hw-error">The request did not go through. Try again and the form will send.</div>
           <button type="submit" class="btn btn-primary">Send request</button>
         </form>
       </div>
@@ -502,7 +515,7 @@
           </label>
           <div class="notice ok" id="hire-success">Request received. It has gone straight to hire companies that serve your area, and the first to accept will contact you directly.</div>
           <div class="notice ok" id="hire-track"></div>
-          <div class="notice err" id="hire-error">The request did not go through. Try again, or call us on 079 405 2390.</div>
+          <div class="notice err" id="hire-error">The request did not go through. Try again and the form will send.</div>
           <button type="submit" class="btn btn-primary">Send hire request</button>
         </form>
       </div>
@@ -512,9 +525,15 @@
   <section id="contractors" class="pros">
     <div class="wrap form-grid">
       <div class="form-intro">
-        <h2>For contractors and hire companies</h2>
-        <p>Get leads for water backup, security, roofing, plumbing, electrical, pool, cleaning and portable toilet hire in Johannesburg and Pretoria. You see the job and suburb before you pay, and you pay only for the leads you take. No monthly fee and no contract.</p>
-        <p>Small teams and one-person businesses are welcome. Our checks reward fast response and reliable work, whatever the size of your business.</p>
+        <h2>Contractors: a maximum of two businesses share a lead</h2>
+        <p>Share a lead with one other contractor, or take it exclusively and be the only one. You read the job, suburb and timing first, then decide whether to pay. No monthly fee and no contract.</p>
+        <p>One-person businesses are welcome.</p>
+        <ul class="ticks">
+          <li>20% extra credit on your first top-up of R500 or more</li>
+          <li>False client details? Tell us within 7 days and, once confirmed, you get the lead fee back as credit</li>
+          <li>Client not answering? Tap one button and we ask them to call you back</li>
+          <li>Unused paid credit can be refunded</li>
+        </ul>
         <ul class="price-list">
           <li><span>Shared leads from</span><span>R80</span></li>
           <li><span>Contractors per shared lead</span><span>2 maximum</span></li>
@@ -602,7 +621,7 @@
         <p>Based in Roodepoort, serving Johannesburg and Pretoria. For a job, use the request form so it reaches the right contractor faster.</p>
       </div>
       <ul class="contact-list">
-        <li><small>Homeowners</small><a href="mailto:info@foundrepairs.co.za">info@foundrepairs.co.za</a></li>
+        <li><small>Clients</small><a href="mailto:info@foundrepairs.co.za">info@foundrepairs.co.za</a></li>
         <li><small>Contractors</small><a href="mailto:leads@foundrepairs.co.za">leads@foundrepairs.co.za</a></li>
         <li><small>Phone</small><a href="tel:+27794052390">079 405 2390</a></li>
         <li><small>Track a request</small><a href="track.html">Track your request</a></li>
@@ -614,6 +633,7 @@
   <footer>
     <div class="wrap foot">
       <img src="logo.png" alt="Found Repairs">
+      <p class="foot-services"><a href="plumber.html">Plumbing</a> · <a href="geyser-replacement.html">Geyser installation</a> · <a href="emergency-plumber.html">Emergency plumber</a> · <a href="blocked-drains.html">Blocked drains</a> · <a href="water-backup.html">Water backup</a> · <a href="electrician.html">Electrical</a> · <a href="electrical-coc.html">Electrical COC</a> · <a href="roofing.html">Roofing</a> · <a href="security.html">Security</a> · <a href="pool.html">Pool</a> · <a href="cleaning.html">Cleaning</a> · <a href="portable-toilet-hire.html">Toilet hire</a></p>
       <p>Found Repairs is a trading name of The Found Group (Pty) Ltd, Reg 2024/746169/07. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
     </div>
   </footer>
@@ -743,7 +763,22 @@
     }
 
     // Homeowner form: same payload shape the n8n Code node already reads
+    (function () {
+      const f = document.getElementById('homeowner-form-el');
+      if (!f.querySelector('[data-human]')) {
+        const a = 2 + Math.floor(Math.random() * 8), b = 2 + Math.floor(Math.random() * 8);
+        const d = document.createElement('div');
+        d.className = 'field'; d.dataset.human = '1'; d.dataset.sum = String(a + b);
+        d.innerHTML = '<label for="human-check-home">Quick check: what is ' + a + ' + ' + b + '?</label>' +
+          '<input id="human-check-home" type="number" inputmode="numeric" required>';
+        f.querySelector('button[type=submit]').before(d);
+      }
+    })();
     document.getElementById('homeowner-form-el').addEventListener('submit', async function (e) {
+      const hf = this;
+      if (document.getElementById('hw-issue').value.trim().length < 15) { e.preventDefault(); alert('Please describe the job in at least 15 characters.'); return; }
+      const hd = hf.querySelector('[data-human]');
+      if (!hd || Number(hf.querySelector('#human-check-home').value) !== Number(hd.dataset.sum)) { e.preventDefault(); alert('Please answer the quick check to send.'); return; }
       e.preventDefault();
       if (!check(this)) return;
       const btn = this.querySelector('button[type=submit]');
