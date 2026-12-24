@@ -717,12 +717,14 @@
     const sizeField = document.getElementById('hw-size-field');
     const sizeOptions = document.getElementById('hw-size-options');
     function toggleSize() {
+      const emergency = serviceSel.value === 'Plumbing' && plumbSel.value === 'Emergency';
       const ex = SIZE_EXAMPLES[serviceSel.value];
-      sizeField.classList.toggle('hidden', !ex);
+      sizeField.classList.toggle('hidden', !ex || emergency);
+      if (emergency) { sizeOptions.innerHTML = ''; return; }
       if (!ex) { sizeOptions.innerHTML = ''; return; }
-      sizeOptions.innerHTML = '<select id="hw-size" name="jobSize" required><option value="" disabled selected>Choose small or big</option><option value="Small">Small</option><option value="Big">Big</option></select>' +
-        '<span class="hint size-hint"><strong>Small:</strong> ' + ex.Small + '</span>' +
-        '<span class="hint size-hint"><strong>Big:</strong> ' + ex.Big + '</span>';
+      sizeOptions.innerHTML = '<span class="hint size-hint" style="display:block;margin:0 0 8px;font-size:16px"><strong>Small:</strong> ' + ex.Small + '</span>' +
+        '<span class="hint size-hint" style="display:block;margin:0 0 12px;font-size:16px"><strong>Big:</strong> ' + ex.Big + '</span>' +
+        '<select id="hw-size" name="jobSize" required><option value="" disabled selected>Choose small or big</option><option value="Small">Small</option><option value="Big">Big</option></select>';
     }
     const chosenSize = () => { const v = (document.getElementById('hw-size') || {}).value || ''; return v; };
 
@@ -752,6 +754,7 @@
     serviceSel.addEventListener('change', togglePlumb);
     plumbSel.addEventListener('change', () => {
       if (plumbSel.value === 'Emergency') urgencySel.value = 'Emergency, same day';
+      toggleSize();
       setExample();
     });
 
@@ -824,7 +827,8 @@
 
       let service = this.service.value;
       if (service === 'Plumbing' && plumbSel.value !== 'General') service = 'Plumbing - ' + plumbSel.value;
-      if (chosenSize()) service += ' - ' + chosenSize();
+      if (service === 'Plumbing - Emergency') service += ' - Small';
+      else if (chosenSize()) service += ' - ' + chosenSize();
 
       const issue = this.issue.value + ' [source: ' + source() + ']';
       const trackKey = newTrackKey();

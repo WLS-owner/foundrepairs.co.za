@@ -38,6 +38,13 @@
     d.innerHTML = '<label for="human-check-' + f.id + '">Quick check: what is ' + a + ' + ' + b + '?</label>' +
       '<input id="human-check-' + f.id + '" type="number" inputmode="numeric" required>';
     f.querySelector('button[type=submit]').before(d);
+    syncSize(f);
+  }
+  function syncSize(f) {
+    const box = f.querySelector('[data-size]'); if (!box) return;
+    const emergency = !!(f.jobType && f.jobType.value === 'Emergency');
+    box.style.display = emergency ? 'none' : '';
+    const sel = box.querySelector('select'); if (sel) sel.required = !emergency;
   }
   function humanOK(f) {
     const d = f.querySelector('[data-human]');
@@ -59,12 +66,20 @@
     const d = document.createElement('div');
     d.className = 'field'; d.dataset.size = '1';
     d.innerHTML = '<label for="rq-size">How big is the job?</label>' +
-      '<select id="rq-size" name="jobSize" required><option value="" disabled selected>Choose small or big</option><option value="Small">Small</option><option value="Big">Big</option></select>' +
-      '<span class="hint"><strong>Small:</strong> ' + ex.Small + '</span>' +
-      '<span class="hint"><strong>Big:</strong> ' + ex.Big + '</span>';
+      '<span class="hint" style="display:block;margin:0 0 8px;font-size:16px"><strong>Small:</strong> ' + ex.Small + '</span>' +
+      '<span class="hint" style="display:block;margin:0 0 12px;font-size:16px"><strong>Big:</strong> ' + ex.Big + '</span>' +
+      '<select id="rq-size" name="jobSize" required><option value="" disabled selected>Choose small or big</option><option value="Small">Small</option><option value="Big">Big</option></select>';
     f.querySelector('button[type=submit]').before(d);
+    syncSize(f);
+  }
+  function syncSize(f) {
+    const box = f.querySelector('[data-size]'); if (!box) return;
+    const emergency = !!(f.jobType && f.jobType.value === 'Emergency');
+    box.style.display = emergency ? 'none' : '';
+    const sel = box.querySelector('select'); if (sel) sel.required = !emergency;
   }
   function sizeOf(f) {
+    if (f.jobType && f.jobType.value === 'Emergency') return 'Small';
     if (f.dataset.kind === 'hire') {
       const days = (new Date(f.endDate.value) - new Date(f.startDate.value)) / 86400000 + 1;
       return days >= 28 ? 'Big' : 'Small';
@@ -73,6 +88,7 @@
     return v;
   }
   addSize(form);
+  if (form.jobType) form.jobType.addEventListener('change', () => syncSize(form));
   addHuman(form);
   const key = () => { const a = 'abcdefghijkmnpqrstuvwxyz23456789', r = new Uint32Array(10); crypto.getRandomValues(r); return Array.from(r, x => a[x % 32]).join(''); };
   const source = () => { const q = new URLSearchParams(location.search); return form.dataset.page + ' page, ' + (q.get('src') || q.get('utm_source') || document.referrer || 'direct'); };
