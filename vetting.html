@@ -3,266 +3,856 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex">
-  <title>Contractor verification | Found Repairs</title>
+  <title>Found Repairs | Home and property servicing in Gauteng</title>
+  <meta name="description" content="Homeowners, estate agents and body corporates: fill in one free form and a vetted local contractor calls you. Plumbing, roofing, electrical, security, pools and more.">
+  <link rel="canonical" href="https://www.foundrepairs.co.za/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Found Repairs", "url": "https://www.foundrepairs.co.za/", "logo": "https://www.foundrepairs.co.za/logo.png", "telephone": "+27794052390", "email": "info@foundrepairs.co.za", "areaServed": ["Johannesburg", "Pretoria", "Centurion"], "parentOrganization": {"@type": "Organization", "name": "The Found Group (Pty) Ltd"}}</script>
   <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --ink:#0C2340; --blue:#0158A4; --blue-dark:#01457F; --orange:#FE7E04; --paper:#FAFAF7; --mid:#3A475C; --line:#E2E6EC; --tint:#EEF3F9; }
-    body { font-family:'Figtree',Arial,sans-serif; background:var(--paper); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; }
-    header { border-bottom:1px solid var(--line); }
-    header .wrap { padding:14px 20px; }
-    header img { height:44px; display:block; }
-    .wrap { max-width:720px; margin:0 auto; padding:32px 20px 72px; }
-    h1 { font-size:30px; font-weight:800; letter-spacing:-0.02em; line-height:1.15; margin-bottom:10px; }
-    .lead { color:var(--mid); margin-bottom:28px; }
-    .card { background:#fff; border:1px solid var(--line); border-top:4px solid var(--orange); border-radius:10px; padding:28px; }
-    h2 { font-size:17px; font-weight:700; margin:26px 0 12px; padding-top:20px; border-top:1px solid var(--line); }
-    h2:first-of-type { margin-top:0; padding-top:0; border-top:none; }
-    form { display:flex; flex-direction:column; gap:16px; }
-    .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-    .field { display:flex; flex-direction:column; gap:6px; }
-    label { font-size:14px; font-weight:600; }
-    .hint { font-size:13px; color:var(--mid); }
-    input, select { font-family:inherit; font-size:16px; color:var(--ink); background:#fff; border:1px solid #CBD2DC; border-radius:6px; padding:12px 14px; width:100%; outline:none; }
-    input[readonly] { background:var(--tint); }
-    input:focus, select:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(1,88,164,0.12); }
-    ::placeholder { color:#6A768A; opacity:1; }
-    input[type=file] { padding:10px; }
-    .consent { display:flex; gap:10px; align-items:flex-start; font-size:14px; color:var(--mid); font-weight:500; }
-    .consent input { width:18px; height:18px; margin-top:3px; flex-shrink:0; }
-    .hidden { display:none !important; }
-    .btn { font-family:inherit; font-size:16px; font-weight:600; padding:14px 26px; border-radius:6px; border:none; cursor:pointer; background:var(--blue); color:#fff; }
-    .btn:hover { background:var(--blue-dark); }
-    .btn:disabled { opacity:0.6; cursor:wait; }
-    .notice { display:none; border-radius:6px; padding:16px 18px; font-size:15px; }
-    .notice.ok { background:var(--tint); border:1px solid var(--blue); }
-    .notice.err { background:#FDECEC; border:1px solid #D64545; color:#8A1F1F; }
-        @media (max-width:640px) { .row { grid-template-columns:1fr; } .card { padding:20px; } h1 { font-size:26px; } .btn { width:100%; } }
-      .svc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .svc-list label { display: flex; gap: 8px; align-items: center; font-weight: 500; }
-    .svc-list input { width: 18px; height: 18px; }
+
+    :root {
+      --ink: #0C2340;
+      --blue: #0158A4;
+      --blue-dark: #01457F;
+      --orange: #FE7E04;
+      --paper: #FAFAF7;
+      --white: #FFFFFF;
+      --mid: #3A475C;
+      --line: #E2E6EC;
+      --tint: #EEF3F9;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Figtree', Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250,250,247,0.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo img { height: 48px; display: block; }
+    nav ul { list-style: none; display: flex; gap: 28px; align-items: center; }
+    nav ul a { font-size: 15px; color: var(--mid); text-decoration: none; }
+    nav ul a { white-space: nowrap; }
+    nav .sm { display: none; }
+    @media (max-width: 600px) { nav .lg { display: none; } nav .sm { display: inline; } nav ul { gap: 12px; } }
+    @media (max-width: 1180px) { nav ul { gap: 18px; } nav ul li.nav-hide-md { display: none; } }
+    nav ul a:hover { color: var(--ink); }
+    .nav-cta {
+      background: var(--blue); color: var(--white) !important;
+      padding: 10px 18px; border-radius: 6px; font-weight: 600;
+    }
+    .nav-cta:hover { background: var(--blue-dark); }
+
+    /* HERO */
+    .hero { padding: 88px 0 72px; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; }
+    .hero-area { font-size: 15px; font-weight: 600; color: var(--blue); margin-bottom: 18px; }
+    h1 {
+      font-size: clamp(36px, 4.6vw, 56px);
+      font-weight: 800; line-height: 1.08; letter-spacing: -0.025em;
+      margin-bottom: 20px;
+    }
+    .hero p.lead { font-size: 18px; color: var(--mid); max-width: 520px; margin-bottom: 32px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; font-family: inherit; font-size: 16px; font-weight: 600;
+      padding: 14px 26px; border-radius: 6px; text-decoration: none; border: none; cursor: pointer;
+    }
+    .btn-primary { background: var(--blue); color: var(--white); }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-quiet { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .btn-quiet:hover { border-color: var(--ink); }
+
+    .promise {
+      background: var(--white); border: 1px solid var(--line); border-radius: 10px;
+      padding: 32px; border-top: 4px solid var(--orange);
+    }
+    .promise h2 { font-size: 18px; font-weight: 700; margin-bottom: 18px; }
+    .promise ol { list-style: none; counter-reset: step; }
+    .promise li {
+      counter-increment: step; position: relative; padding-left: 40px; margin-bottom: 18px;
+      font-size: 15px; color: var(--mid);
+    }
+    .promise li:last-child { margin-bottom: 0; }
+    .promise li strong { display: block; color: var(--ink); font-weight: 600; }
+    .promise li::before {
+      content: counter(step); position: absolute; left: 0; top: 0;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--tint); color: var(--blue); font-weight: 700; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* SECTIONS */
+    section { padding: 88px 0; border-bottom: 1px solid var(--line); }
+    .section-head { max-width: 640px; margin-bottom: 48px; }
+    .section-head h2 { font-size: clamp(28px, 3vw, 38px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 12px; }
+    .section-head p { font-size: 17px; color: var(--mid); }
+
+    /* SERVICES */
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .service {
+      background: var(--white); border: 1px solid var(--line); border-radius: 10px;
+      padding: 28px; display: flex; flex-direction: column;
+    }
+    .service h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .service p { font-size: 15px; color: var(--mid); flex: 1; }
+    .service a {
+      margin-top: 18px; font-size: 15px; font-weight: 600; color: var(--blue); text-decoration: none;
+    }
+    .service a:hover { text-decoration: underline; }
+    .service.wide { grid-column: span 1; }
+
+    /* FORM */
+    .form-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: start; }
+    .form-intro h2 { font-size: clamp(28px, 3vw, 38px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 14px; }
+    .form-intro p { color: var(--mid); font-size: 16px; }
+    .form-intro p + p { margin-top: 12px; }
+    .card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 32px;
+    }
+    form { display: flex; flex-direction: column; gap: 18px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 14px; font-weight: 600; color: var(--ink); }
+    input, select, textarea {
+      font-family: inherit; font-size: 16px; color: var(--ink);
+      background: var(--white); border: 1px solid #CBD2DC; border-radius: 6px;
+      padding: 12px 14px; width: 100%; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(1,88,164,0.12); }
+    textarea { resize: vertical; min-height: 110px; }
+    ::placeholder { color: #6A768A; opacity: 1; }
+    .hint { font-size: 13px; color: var(--mid); }
+    .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--mid); }
+    .consent input { width: 18px; height: 18px; margin-top: 3px; flex-shrink: 0; }
+    .consent a { color: var(--blue); }
+    .hidden { display: none; }
+
+    .notice { display: none; border-radius: 6px; padding: 16px 18px; font-size: 15px; }
+    .notice.ok { background: var(--tint); border: 1px solid var(--blue); color: var(--ink); }
+    .notice.err { background: #FDECEC; border: 1px solid #D64545; color: #8A1F1F; }
+    .notice .btn { margin-top: 12px; padding: 10px 18px; font-size: 15px; }
+    .notice .copy { margin: 8px 0 4px; padding: 6px 12px; font-size: 14px; }
+    .notice a { color: var(--blue); font-weight: 600; word-break: break-all; }
+    .btn-whatsapp { background: #128C4A; color: var(--white); }
+
+    /* HIRE */
+    .hire-band { background: var(--white); }
+
+    /* CONTRACTORS */
+    .pros { background: var(--ink); color: var(--white); border-bottom: none; }
+    .pros .section-head p, .pros .form-intro p { color: #E1E7EF; }
+    .pros .card { background: var(--white); color: var(--ink); }
+    .price-list { list-style: none; margin-top: 24px; border-top: 1px solid rgba(255,255,255,0.15); }
+    .price-list li {
+      display: flex; justify-content: space-between; gap: 16px;
+      padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.15); font-size: 15px;
+    }
+    .price-list span:last-child { color: var(--white); font-weight: 600; white-space: nowrap; }
+    .price-note { font-size: 14px; color: #E1E7EF; margin-top: 14px; }
+    .pros .btn-primary { background: var(--orange); }
+    .pros .btn-primary:hover { background: #E06E00; }
+    .pro-account { margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.15); }
+    .pro-account p { font-weight: 600; color: var(--white) !important; margin-bottom: 12px; }
+    .pro-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-quiet-dark { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.5); }
+    .btn-quiet-dark:hover { border-color: var(--white); }
+
+    /* CONTACT + FOOTER */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .contact-list { list-style: none; }
+    .contact-list li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .contact-list small { display: block; font-size: 13px; color: var(--mid); }
+    .contact-list a, .contact-list span { font-size: 18px; font-weight: 600; text-decoration: none; }
+    .contact-list a:hover { color: var(--blue); }
+
+    footer { padding: 32px 0 40px; background: var(--paper); }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .foot img { height: 32px; }
+    .foot p { font-size: 13px; color: var(--mid); }
+    .foot a { color: var(--mid); }
+
+
+    .areas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+    .area-group { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+    .areas label { font-weight: 500; display: flex; gap: 8px; align-items: center; font-size: 15px; }
+    .areas input { width: 18px; height: 18px; }
+    .area-all { font-weight: 700 !important; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+    .area-both { grid-column: 1 / -1; font-weight: 700 !important; }
+    @media (max-width: 900px) { .areas { grid-template-columns: 1fr; } }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+    @media (max-width: 900px) {
+      .wrap { padding: 0 20px; }
+      nav ul li:not(:last-child):not(.nav-login) { display: none; }
+      nav ul { gap: 14px; }
+      .nav-login a { font-size: 14px; }
+      .hero { padding: 56px 0 48px; }
+      .hero-grid, .form-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .row { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+      .card, .promise { padding: 22px; }
+      .nav-logo img { height: 40px; }
+      .nav-cta { padding: 9px 14px; font-size: 14px; }
+      h1 { font-size: 32px; }
+      .hero p.lead { font-size: 16px; }
+      .hero-actions .btn { width: 100%; text-align: center; }
+      section { padding: 48px 0; }
+      .section-head { margin-bottom: 28px; }
+      .services { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .service { padding: 16px; }
+      .service h3 { font-size: 16px; margin-bottom: 4px; }
+      .service p { font-size: 13px; }
+      .service a { margin-top: 10px; font-size: 14px; }
+      .price-list li { font-size: 14px; }
+      .btn-primary[type=submit] { width: 100%; }
+      .foot { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 360px) {
+      .services { grid-template-columns: 1fr; }
+    }
+    .service .more { display: block; margin-top: 6px; font-size: 13px; font-weight: 500; color: var(--mid); }
+    .ticks { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 10px; }
+    .ticks li { padding-left: 26px; position: relative; font-size: 15px; }
+    .ticks li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 12px; height: 6px; border-left: 3px solid var(--orange); border-bottom: 3px solid var(--orange); transform: rotate(-45deg); }
   </style>
 </head>
 <body>
-  <header><div class="wrap"><a href="index.html"><img src="logo.png" alt="Found Repairs"></a></div></header>
-  <main class="wrap">
-    <h1>Verify your business</h1>
-    <p class="lead">This takes about 3 minutes. Once it is approved you start receiving leads.</p>
 
-    <div class="card">
-      <form id="vet-form" novalidate>
-        <h2>Business</h2>
-        <div class="row">
-          <div class="field">
-            <label for="v-business">Business name</label>
-            <input id="v-business" name="businessName" required>
-          </div>
-          <div class="field">
-            <label for="v-email">Email used to apply</label>
-            <input id="v-email" name="email" type="email" required>
-          </div>
+  <nav>
+    <div class="wrap nav-inner">
+      <a href="#" class="nav-logo"><img src="logo.png" alt="Found Repairs"></a>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li class="nav-hide-md"><a href="#hire">Toilet hire</a></li>
+        <li><a href="#contractors">For contractors</a></li>
+        <li class="nav-hide-md"><a href="#contact">Contact</a></li>
+        <li class="nav-login"><a href="track.html"><span class="lg">Track a request</span><span class="sm">Track</span></a></li>
+        <li class="nav-login"><a href="account.html"><span class="lg">Contractor login</span><span class="sm">Contractors</span></a></li>
+        <li><a href="#request" class="nav-cta"><span class="lg">Request a contractor</span><span class="sm">Request</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-area">Johannesburg and Pretoria</div>
+        <h1>One form. A vetted local contractor calls you. We check that they did.</h1>
+        <p class="lead">Stop phoning around and waiting for people who never call back. Tell us the job once. A maximum of two checked contractors in your area get your number. It is free, and you can follow it online.</p>
+        <div class="hero-actions">
+          <a href="#request" class="btn btn-primary">Request a contractor</a>
+          <a href="#services" class="btn btn-quiet">See services</a>
         </div>
-        <div class="row">
-          <div class="field">
-            <label for="v-phone">Phone number</label>
-            <input id="v-phone" name="phone" type="tel" required placeholder="082 000 0000">
-          </div>
-          <div class="field">
-            <label for="v-wa">WhatsApp number (if you use WhatsApp)</label>
-            <input id="v-wa" name="whatsapp" type="tel" placeholder="082 000 0000">
-          </div>
+      </div>
+      <div class="promise">
+        <h2>How it works</h2>
+        <ol>
+          <li><strong>Send your request</strong>Two minutes: the job, your suburb, how soon.</li>
+          <li><strong>We match you</strong>We show the job to vetted contractors who serve your suburb. Only the first two to accept get your number.</li>
+          <li><strong>A contractor contacts you</strong>You get their name and number by SMS. You agree the price directly with them.</li>
+          <li><strong>We follow up</strong>The next day we ask if they called. If they did not, we chase them, then offer your job to someone else.</li>
+        </ol>
+      </div>
+    </div>
+  </header>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What we cover</h2>
+        <p>Free for clients. You only deal with contractors who work in your area.</p>
+      </div>
+      <div class="services">
+        <div class="service">
+          <h3>Water backup</h3>
+          <p>JoJo tanks, pumps, filtration and boreholes. Keep water running through municipal outages.</p>
+          <a href="?service=water-backup#request">Request water backup</a> <a href="water-backup.html" class="more">Prices and FAQs</a>
         </div>
-        <div class="row">
+        <div class="service">
+          <h3>Security</h3>
+          <p>Electric fencing, CCTV, alarms, beams and gate motors, installed and repaired.</p>
+          <a href="?service=security#request">Request security</a> <a href="security.html" class="more">Prices and FAQs</a>
+        </div>
+        <div class="service">
+          <h3>Roofing</h3>
+          <p>Leak repairs, waterproofing, gutters and roof replacements before and during the rains.</p>
+          <a href="?service=roofing#request">Request roofing</a> <a href="roofing.html" class="more">Prices and FAQs</a>
+        </div>
+        <div class="service">
+          <h3>Plumbing</h3>
+          <p>Burst pipes, <a href="geyser-replacement.html">geysers</a>, leaks and blockages. Emergencies go to plumbers who take same-day call-outs.</p>
+          <a href="?service=plumbing#request">Request plumbing</a> <a href="plumber.html" class="more">Prices and FAQs</a>
+        </div>
+        <div class="service">
+          <h3>Electrical</h3>
+          <p>Faults, tripping power, wiring, DB boards, lights and plugs, and certificates of compliance.</p>
+          <a href="?service=electrical#request">Request an electrician</a> <a href="electrician.html" class="more">Prices and FAQs</a>
+        </div>
+        <div class="service">
+          <h3>Cleaning</h3>
+          <p>Deep cleans, move-in and move-out cleans, carpets and upholstery, and after-builders cleaning.</p>
+          <a href="?service=cleaning#request">Request cleaning</a> <a href="cleaning.html" class="more">Prices and FAQs</a>
+        </div>
+        <div class="service">
+          <h3>Pool</h3>
+          <p>Pump and filter repairs, green pool recovery, leaks and monthly servicing.</p>
+          <a href="?service=pool#request">Request pool work</a> <a href="pool.html" class="more">Prices and FAQs</a>
+        </div>
+        <div class="service">
+          <h3>Portable toilet hire</h3>
+          <p>For building sites, events and functions. Delivery, servicing and collection.</p>
+          <a href="#hire">Request toilet hire</a> <a href="portable-toilet-hire.html" class="more">Prices and FAQs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="request">
+    <div class="wrap form-grid">
+      <div class="form-intro">
+        <h2>Request a contractor</h2>
+        <p>Free for clients. It takes about two minutes.</p>
+        <ul class="ticks">
+          <li>Your number goes to a maximum of two contractors who take your job</li>
+          <li>You get their name and number by SMS before they call</li>
+          <li>You can see the status of your request online at any time</li>
+          <li>You rate the work, and low ratings get contractors paused</li>
+        </ul>
+      </div>
+      <div class="card">
+        <form id="homeowner-form-el" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="hw-name">Full name</label>
+              <input type="text" id="hw-name" name="name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="hw-phone">Mobile number</label>
+              <input type="tel" id="hw-phone" name="phone" required autocomplete="tel" placeholder="082 000 0000">
+            </div>
+          </div>
           <div class="field">
-            <label>Services you offer</label>
-            <div class="svc-list" id="v-services">
+            <label for="hw-email">Email</label>
+            <input type="email" id="hw-email" name="email" required autocomplete="email" placeholder="you@example.com">
+            <span class="hint">We email you a link to follow your request. Contractors call you on your mobile.</span>
+          </div>
+          <div class="field">
+            <label for="hw-suburb">Suburb</label>
+            <input type="text" id="hw-suburb" name="suburb" required list="suburbs" placeholder="Start typing your suburb">
+            <span class="hint">We cover Johannesburg and Pretoria. Pick your suburb from the list. If it is not listed, type it and choose your area below.</span>
+            <datalist id="suburbs"></datalist>
+          </div>
+          <div class="field">
+            <label for="hw-area">Area</label>
+            <select id="hw-area" name="area" required>
+              <option value="" disabled selected>Select your area</option>
+              <optgroup label="Johannesburg">
+                <option>Johannesburg Central</option>
+                <option>Johannesburg North</option>
+                <option>Johannesburg East</option>
+                <option>Johannesburg South</option>
+                <option>Johannesburg West</option>
+              </optgroup>
+              <optgroup label="Pretoria">
+                <option>Pretoria Central</option>
+                <option>Pretoria North</option>
+                <option>Pretoria East</option>
+                <option>Pretoria West</option>
+                <option>Centurion</option>
+              </optgroup>
+            </select>
+            <span class="hint">Fills in automatically for most suburbs.</span>
+          </div>
+          <div class="field">
+            <label for="hw-service">Service</label>
+            <select id="hw-service" name="service" required>
+              <option value="" disabled selected>Select a service</option>
+              <option value="Water backup">Water backup (tanks, pumps, boreholes)</option>
+              <option value="Security">Security (fencing, CCTV, alarms, gate motors)</option>
+              <option value="Roofing">Roofing (leaks, waterproofing, gutters)</option>
+              <option value="Plumbing">Plumbing (leaks, burst pipes, geysers, blockages)</option>
+              <option value="Electrical">Electrical (faults, wiring, DB boards, COC)</option>
+              <option value="Pool">Pool (repairs, pumps, green pool, servicing)</option>
+              <option value="Cleaning">Cleaning (deep clean, move-out, carpets, after builders)</option>
+            </select>
+          </div>
+          <div class="field hidden" id="plumb-type-field">
+            <label for="hw-plumb-type">Plumbing job</label>
+            <select id="hw-plumb-type" name="plumbType">
+              <option value="General">Leak, blockage, taps or other repair</option>
+              <option value="Emergency">Emergency: burst pipe, burst geyser or no water</option>
+              <option value="Geyser replacement">Geyser replacement</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="hw-issue">What needs doing?</label>
+            <textarea id="hw-issue" name="issue" required placeholder="For example: tank installation, roof leak, burst geyser, etc."></textarea>
+          </div>
+          <div class="field">
+            <label for="hw-urgency">When do you need it?</label>
+            <select id="hw-urgency" name="urgency" required>
+              <option value="" disabled selected>Select timing</option>
+              <option>Emergency, same day</option>
+              <option>This week</option>
+              <option>This month</option>
+              <option>Just getting prices</option>
+            </select>
+          </div>
+          <label class="consent">
+            <input type="checkbox" id="hw-consent" required>
+            <span>I agree that Found Repairs may share my details with up to two contractors for this request and send me SMS updates about it, as set out in the <a href="privacy.html">privacy policy</a>.</span>
+          </label>
+          <div class="notice ok" id="hw-success">
+            Request received. It has gone straight to vetted contractors who serve your area, and the first to accept will contact you directly. 
+          </div>
+          <div class="notice ok" id="hw-track"></div>
+          <div class="notice err" id="hw-error">The request did not go through. Try again and the form will send.</div>
+          <button type="submit" class="btn btn-primary">Send request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="hire" class="hire-band">
+    <div class="wrap form-grid">
+      <div class="form-intro">
+        <h2>Portable toilet hire</h2>
+        <p>Standard and VIP units for building sites, events and functions in Johannesburg, Pretoria and surrounds.</p>
+        <p>Send the dates and number of units. A hire company comes back to you with availability and a price.</p>
+      </div>
+      <div class="card">
+        <form id="hire-form-el" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="hire-name">Full name</label>
+              <input type="text" id="hire-name" name="name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="hire-whatsapp">WhatsApp number</label>
+              <input type="tel" id="hire-whatsapp" name="whatsapp" required placeholder="082 000 0000">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="hire-units">Number of units</label>
+              <input type="number" id="hire-units" name="units" required min="1" placeholder="2">
+            </div>
+            <div class="field">
+              <label for="hire-equipment">Unit type</label>
+              <select id="hire-equipment" name="equipment" required>
+                <option value="" disabled selected>Select type</option>
+                <option>Standard portable toilet</option>
+                <option>VIP toilet</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="hire-email">Email</label>
+            <input type="email" id="hire-email" name="email" required autocomplete="email" placeholder="you@example.com">
+            <span class="hint">We email you a link to follow your request.</span>
+          </div>
+          <div class="field">
+            <label for="hire-address">Site or event suburb</label>
+            <input type="text" id="hire-address" name="address" required placeholder="e.g. Florida, Roodepoort">
+          </div>
+          <div class="field">
+            <label for="hire-area">Area</label>
+            <select id="hire-area" name="area" required>
+              <option value="" disabled selected>Select the site area</option>
+              <optgroup label="Johannesburg">
+                <option>Johannesburg Central</option>
+                <option>Johannesburg North</option>
+                <option>Johannesburg East</option>
+                <option>Johannesburg South</option>
+                <option>Johannesburg West</option>
+              </optgroup>
+              <optgroup label="Pretoria">
+                <option>Pretoria Central</option>
+                <option>Pretoria North</option>
+                <option>Pretoria East</option>
+                <option>Pretoria West</option>
+                <option>Centurion</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="hire-start">Start date</label>
+              <input type="date" id="hire-start" name="startDate" required>
+            </div>
+            <div class="field">
+              <label for="hire-end">End date</label>
+              <input type="date" id="hire-end" name="endDate" required>
+            </div>
+          </div>
+          <label class="consent">
+            <input type="checkbox" id="hire-consent" required>
+            <span>I agree that Found Repairs may share my details with up to two hire companies for this request and send me SMS updates about it, as set out in the <a href="privacy.html">privacy policy</a>.</span>
+          </label>
+          <div class="notice ok" id="hire-success">Request received. It has gone straight to hire companies that serve your area, and the first to accept will contact you directly.</div>
+          <div class="notice ok" id="hire-track"></div>
+          <div class="notice err" id="hire-error">The request did not go through. Try again and the form will send.</div>
+          <button type="submit" class="btn btn-primary">Send hire request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="contractors" class="pros">
+    <div class="wrap form-grid">
+      <div class="form-intro">
+        <h2>Contractors: a maximum of two businesses share a lead</h2>
+        <p>Share a lead with one other contractor, or take it exclusively and be the only one. You read the job, suburb and timing first, then decide whether to pay. No monthly fee and no contract.</p>
+        <p>One-person businesses are welcome.</p>
+        <ul class="ticks">
+          <li>20% extra credit on your first top-up of R500 or more</li>
+          <li>False client details? Tell us within 7 days and, once confirmed, you get the lead fee back as credit</li>
+          <li>Client not answering? Tap one button and we ask them to call you back</li>
+          <li>Unused paid credit can be refunded</li>
+        </ul>
+        <ul class="price-list">
+          <li><span>Shared leads from</span><span>R80</span></li>
+          <li><span>Contractors per shared lead</span><span>2 maximum</span></li>
+          <li><span>Exclusive leads</span><span>Only you</span></li>
+        </ul>
+        <p class="price-note">We send the full price list once you apply.</p>
+        <div class="pro-account">
+          <p>Already a Found Repairs contractor?</p>
+          <div class="pro-links"><a class="btn btn-quiet-dark" href="account.html">My account</a><a class="btn btn-primary" href="topup.html">Load credit</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <form id="contractor-form-el" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="ct-business">Business name</label>
+              <input type="text" id="ct-business" name="businessName" required>
+            </div>
+            <div class="field">
+              <label for="ct-contact">Contact person</label>
+              <input type="text" id="ct-contact" name="contactPerson" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="ct-email">Email</label>
+              <input type="email" id="ct-email" name="email" required>
+            </div>
+            <div class="field">
+              <label for="ct-whatsapp">WhatsApp number</label>
+              <input type="tel" id="ct-whatsapp" name="whatsapp" required placeholder="082 000 0000">
+            </div>
+          </div>
+          <div class="field"><label>Services you offer</label><span class="hint">Tick every service you do. You get leads for each one.</span></div>
+          <div class="areas services-pick">
+            <div class="area-group">
               <label><input type="checkbox" name="svc" value="Water backup"> Water backup</label>
               <label><input type="checkbox" name="svc" value="Security"> Security</label>
               <label><input type="checkbox" name="svc" value="Roofing"> Roofing</label>
-              <label><input type="checkbox" name="svc" value="Plumbing"> Plumbing</label>
               <label><input type="checkbox" name="svc" value="Electrical"> Electrical</label>
+            </div>
+            <div class="area-group">
+              <label><input type="checkbox" name="svc" value="Plumbing"> Plumbing</label>
               <label><input type="checkbox" name="svc" value="Pool"> Pool</label>
               <label><input type="checkbox" name="svc" value="Cleaning"> Cleaning</label>
               <label><input type="checkbox" name="svc" value="Portable Toilet Hire"> Portable toilet hire</label>
             </div>
           </div>
-          <div class="field">
-            <label for="v-years">Years trading</label>
-            <select id="v-years" name="yearsTrading" required>
-              <option value="" disabled selected>Select</option>
-              <option value="0">Less than 1 year</option><option value="1">1 to 2 years</option>
-              <option value="3">3 to 5 years</option><option value="5">More than 5 years</option>
-            </select>
+          <div class="field"><label>Areas you serve</label><span class="hint">Tick every area you work in.</span></div>
+          <div class="areas">
+            <div class="area-group">
+              <label class="area-all"><input type="checkbox" data-all="jhb"> All of Johannesburg</label>
+              <label><input type="checkbox" name="area" value="Johannesburg Central" data-city="jhb"> Central</label>
+              <label><input type="checkbox" name="area" value="Johannesburg North" data-city="jhb"> North</label>
+              <label><input type="checkbox" name="area" value="Johannesburg East" data-city="jhb"> East</label>
+              <label><input type="checkbox" name="area" value="Johannesburg South" data-city="jhb"> South</label>
+              <label><input type="checkbox" name="area" value="Johannesburg West" data-city="jhb"> West</label>
+            </div>
+            <div class="area-group">
+              <label class="area-all"><input type="checkbox" data-all="pta"> All of Pretoria</label>
+              <label><input type="checkbox" name="area" value="Pretoria Central" data-city="pta"> Central</label>
+              <label><input type="checkbox" name="area" value="Pretoria North" data-city="pta"> North</label>
+              <label><input type="checkbox" name="area" value="Pretoria East" data-city="pta"> East</label>
+              <label><input type="checkbox" name="area" value="Pretoria West" data-city="pta"> West</label>
+              <label><input type="checkbox" name="area" value="Centurion" data-city="pta"> Centurion</label>
+            </div>
+            <label class="area-both"><input type="checkbox" data-all="both"> All of Johannesburg and Pretoria</label>
           </div>
-        </div>
-        <div class="field">
-          <label for="v-reg">Company registration number or ID number (optional)</label>
-          <input id="v-reg" name="registration" placeholder="2024/123456/07 or ID number">
-        </div>
-        <div class="field">
-          <label for="v-regdoc">Upload your company registration certificate or your ID</label>
-          <input id="v-regdoc" name="registrationDoc" type="file" accept="image/*,application/pdf">
-          <span class="hint">A clear photo or PDF. Without it, your application is checked by our team before approval.</span>
-        </div>
-
-        <div id="trade-block" class="hidden">
-          <h2 id="trade-title">Trade registration</h2>
-          <div class="field">
-            <label for="v-hastrade" id="trade-label">Do you have your registration?</label>
-            <select id="v-hastrade" name="hasTradeRegistration">
-              <option value="" disabled selected>Select</option><option>Yes</option><option>No</option>
-            </select>
-            <span class="hint" id="trade-hint"></span>
-          </div>
-          <div class="field" id="trade-upload" style="margin-top:14px">
-            <label for="v-tradedoc">Upload it (optional)</label>
-            <input id="v-tradedoc" name="tradeDoc" type="file" accept="image/*,application/pdf">
-          </div>
-        </div>
-
-        <h2>Your work</h2>
-        <div class="field">
-          <label for="v-google">Your business name on Google Maps (if you have one)</label>
-          <input id="v-google" name="googleName" placeholder="Leave blank if you are not on Google">
-        </div>
-        <div class="field">
-          <label for="v-avg">On average, what does a client pay you for a typical job?</label>
-          <input id="v-avg" name="avgJobValue" type="number" min="0" step="50" required placeholder="Amount in rand, e.g. 4500">
-        </div>
-
-        <h2>How you work</h2>
-        <div class="row">
-          <div class="field">
-            <label for="v-quotes">Do you give written quotes?</label>
-            <select id="v-quotes" name="writtenQuotes" required>
-              <option value="" disabled selected>Select</option><option>Yes</option><option>No</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="v-guarantee">Workmanship guarantee</label>
-            <select id="v-guarantee" name="guarantee" required>
-              <option value="" disabled selected>Select</option>
-              <option value="0">None</option><option value="3">3 months</option>
-              <option value="6">6 months</option><option value="12">12 months or more</option>
-            </select>
-          </div>
-        </div>
-        <div class="row">
-          <div class="field">
-            <label for="v-response">How fast do you reply to a new enquiry?</label>
-            <select id="v-response" name="responseTime" required>
-              <option value="" disabled selected>Select</option>
-              <option>Within 2 hours</option><option>Same day</option><option>Next day</option><option>2 days or more</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="v-team">Team size</label>
-            <select id="v-team" name="teamSize" required>
-              <option value="" disabled selected>Select</option>
-              <option>Just me</option><option>2 to 5</option><option>6 or more</option>
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label for="v-insurance">Public liability insurance</label>
-          <select id="v-insurance" name="insurance" required>
-            <option value="" disabled selected>Select</option><option>Yes</option><option>No</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="v-jobs">How many jobs have you completed in the last 12 months?</label>
-          <select id="v-jobs" name="jobsCompleted" required>
-            <option value="" disabled selected>Select</option>
-            <option value="0">Fewer than 10</option><option value="10">10 to 50</option>
-            <option value="50">51 to 200</option><option value="200">More than 200</option>
-          </select>
-        </div>
-
-        <label class="consent">
-          <input type="checkbox" id="v-consent" required>
-          <span>I confirm the information is true, and Found Repairs may check it and store it under its <a href="privacy.html">privacy policy</a>.</span>
-        </label>
-        <div class="notice ok" id="v-ok">Received. We check your details automatically and email you the result within a few minutes. Check your spam folder if it is not in your inbox. To update your details later, open the link in your email again. We may ask for proof of any answer.</div>
-        <div class="notice err" id="v-err">Upload failed. Check your connection and try again, or email info@foundrepairs.co.za.</div>
-        <button class="btn" type="submit">Submit for verification</button>
-      </form>
+          <label class="consent">
+            <input type="checkbox" id="ct-consent" required>
+            <span>I agree to the <a href="contractor-terms.html">contractor terms</a> and <a href="privacy.html">privacy policy</a>.</span>
+          </label>
+          <div class="notice ok" id="ct-success">Application received. Check your email (and spam folder) for a link to confirm your email and finish your application.</div>
+          <div class="notice err" id="ct-error">The application did not go through. Try again, or email leads@foundrepairs.co.za.</div>
+          <button type="submit" class="btn btn-primary">Apply to receive leads</button>
+        </form>
+      </div>
     </div>
-  </main>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <p>Based in Roodepoort, serving Johannesburg and Pretoria. For a job, use the request form so it reaches the right contractor faster.</p>
+      </div>
+      <ul class="contact-list">
+        <li><small>Clients</small><a href="mailto:info@foundrepairs.co.za">info@foundrepairs.co.za</a></li>
+        <li><small>Contractors</small><a href="mailto:leads@foundrepairs.co.za">leads@foundrepairs.co.za</a></li>
+        <li><small>Phone</small><a href="tel:+27794052390">079 405 2390</a></li>
+        <li><small>Track a request</small><a href="track.html">Track your request</a></li>
+        <li><small>Area</small><span>Johannesburg and Pretoria, Gauteng</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <img src="logo.png" alt="Found Repairs">
+      <p class="foot-services"><a href="plumber.html">Plumbing</a> · <a href="geyser-replacement.html">Geyser installation</a> · <a href="emergency-plumber.html">Emergency plumber</a> · <a href="blocked-drains.html">Blocked drains</a> · <a href="water-backup.html">Water backup</a> · <a href="electrician.html">Electrical</a> · <a href="electrical-coc.html">Electrical COC</a> · <a href="roofing.html">Roofing</a> · <a href="security.html">Security</a> · <a href="pool.html">Pool</a> · <a href="cleaning.html">Cleaning</a> · <a href="portable-toilet-hire.html">Toilet hire</a></p>
+      <p>Found Repairs is a trading name of The Found Group (Pty) Ltd, Reg 2024/746169/07. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+    </div>
+  </footer>
 
   <script>
-    const HOOK = 'https://n8n-production-2b2a5.up.railway.app/webhook/contractor-vetting';
-    const TRADE = {
-      'Plumbing': ['PIRB (plumbing)', 'PIRB is needed for plumbing and geyser certificates of compliance.'],
-      'Electrical': ['a registered electrical contractor or wireman\'s licence (electrical)', 'Registration with the Department of Employment and Labour is needed to issue electrical certificates of compliance.'],
-      'Security': ['PSIRA (security)', 'PSIRA is needed for installing security equipment. Electric fence installers can also upload their installer certificate.']
+    const WA_NUMBER = '27794052390';
+    const HOMEOWNER_HOOK = 'https://n8n-production-2b2a5.up.railway.app/webhook/473c1955-7329-484b-8791-8c4723759ab3';
+    const HIRE_HOOK = 'https://n8n-production-2b2a5.up.railway.app/webhook/d56c435f-21e7-4173-a046-d35eb29952df';
+    const CONTRACTOR_HOOK = 'https://n8n-production-2b2a5.up.railway.app/webhook/290d63db-414e-47b3-a093-ed2040de4353';
+
+
+    const REGIONS = {
+      'Johannesburg West': ["Allen's Nek","Constantia Kloof","Discovery","Florida","Florida Park","Groblerpark","Helderkruin","Honeydew","Horison","Krugersdorp","Lindhaven","Little Falls","Maraisburg","Radiokop","Roodekrans","Roodepoort","Strubens Valley","Weltevredenpark","Wilropark"],
+      'Johannesburg North': ["Blairgowrie","Bromhof","Bryanston","Cresta","Fairland","Ferndale","Fontainebleau","Fourways","Linden","Lonehill","Midrand","Northcliff","Northgate","Randburg","Randpark Ridge","Rivonia","Robin Hills","Sandton","Sundowner"],
+      'Johannesburg Central': ["Auckland Park","Braamfontein","Johannesburg CBD","Melville","Parktown","Rosebank","Westdene"],
+      'Johannesburg East': ["Bedfordview","Benoni","Boksburg","Edenvale","Germiston","Kempton Park","Kensington"],
+      'Johannesburg South': ["Alberton","Glenvista","Lenasia","Mondeor","Soweto","Turffontein"],
+      'Pretoria Central': ["Arcadia","Brooklyn","Hatfield","Pretoria CBD","Sunnyside"],
+      'Pretoria East': ["Faerie Glen","Garsfontein","Lynnwood","Menlyn","Moreleta Park","Silver Lakes"],
+      'Pretoria North': ["Akasia","Montana","Sinoville","Wonderboom"],
+      'Pretoria West': ["Atteridgeville","Danville","Lotus Gardens","Pretoria West"],
+      'Centurion': ["Centurion","Eldoraigne","Highveld","Irene","Rooihuiskraal"]
     };
-    const q = new URLSearchParams(location.search);
-    const f = document.getElementById('vet-form');
-    if (q.get('email')) { f.email.value = q.get('email'); f.email.readOnly = true; }
-    else { document.querySelector('.card').innerHTML = '<p>Open this page from the link in your Found Repairs email. If you have not applied yet, <a href="index.html#contractors">apply here</a>.</p>'; }
-    if (q.get('b')) f.businessName.value = q.get('b');
-    const svcBoxes = () => Array.from(f.querySelectorAll('input[name=svc]'));
-    const chosen = () => svcBoxes().filter(b => b.checked).map(b => b.value);
-    if (q.get('s')) { const pre = q.get('s').split(',').map(x => x.trim()); svcBoxes().forEach(b => b.checked = pre.includes(b.value)); }
-
-    function setTrade() {
-      const ts = chosen().filter(x => TRADE[x]);
-      document.getElementById('trade-block').classList.toggle('hidden', !ts.length);
-      f.hasTradeRegistration.required = ts.length > 0;
-      if (ts.length) {
-        const names = ts.map(x => TRADE[x][0]);
-        const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
-        document.getElementById('trade-label').textContent = 'Do you have ' + list + '?';
-        document.getElementById('trade-hint').textContent = (ts.length > 1 ? 'Upload whichever certificates you have. ' : '') + ts.map(x => TRADE[x][1]).join(' ');
-      }
+    const SUBURB_REGION = {};
+    Object.entries(REGIONS).forEach(([r, list]) => list.forEach(sb => { SUBURB_REGION[sb.toLowerCase()] = [sb, r]; }));
+    document.getElementById('suburbs').innerHTML = Object.keys(SUBURB_REGION).length ? Object.values(REGIONS).flat().sort().map(sb => '<option value="' + sb.replace(/"/g,'&quot;') + '">').join('') : '';
+    const suburbInput = document.getElementById('hw-suburb');
+    const areaSel = document.getElementById('hw-area');
+    function matchArea() {
+      const hit = SUBURB_REGION[suburbInput.value.trim().toLowerCase()];
+      if (hit) areaSel.value = hit[1];
     }
-    svcBoxes().forEach(b => b.addEventListener('change', setTrade)); setTrade();
+    suburbInput.addEventListener('change', matchArea);
+    suburbInput.addEventListener('blur', matchArea);
+    function suburbWithRegion(raw) {
+      const sb = raw.trim();
+      const hit = SUBURB_REGION[sb.toLowerCase()];
+      const name = hit ? hit[0] : sb;
+      return areaSel.value ? name + ', ' + areaSel.value : name;
+    }
 
-    // Shrink photos before upload so slow connections still work
-    function shrink(file, max = 1600) {
-      return new Promise(resolve => {
-        if (!file.type.startsWith('image/')) return resolve(file);
-        const img = new Image(), url = URL.createObjectURL(file);
-        img.onload = () => {
-          const s = Math.min(1, max / Math.max(img.width, img.height));
-          const c = document.createElement('canvas');
-          c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          c.toBlob(b => { URL.revokeObjectURL(url); resolve(new File([b], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' })); }, 'image/jpeg', 0.82);
-        };
-        img.onerror = () => resolve(file);
-        img.src = url;
+    // Contractor area ticks: "All of" boxes tick their areas
+    const areaBoxes = () => Array.from(document.querySelectorAll('#contractor-form-el input[name=area]'));
+    document.querySelectorAll('#contractor-form-el input[data-all]').forEach(box => {
+      box.addEventListener('change', () => {
+        const scope = box.dataset.all;
+        areaBoxes().forEach(a => { if (scope === 'both' || a.dataset.city === scope) a.checked = box.checked; });
+        if (scope === 'both') document.querySelectorAll('#contractor-form-el input[data-all=jhb], #contractor-form-el input[data-all=pta]').forEach(x => x.checked = box.checked);
       });
+    });
+
+    const serviceSel = document.getElementById('hw-service');
+    const plumbField = document.getElementById('plumb-type-field');
+    const plumbSel = document.getElementById('hw-plumb-type');
+    const urgencySel = document.getElementById('hw-urgency');
+
+    const issueBox = document.getElementById('hw-issue');
+    const EXAMPLES = {
+      'default': 'tank installation, roof leak, burst geyser',
+      'Water backup': '2,500 litre tank, booster pump, borehole',
+      'Security': 'electric fence repair, 4 CCTV cameras, gate motor',
+      'Roofing': 'leak above the lounge, gutter repair, waterproofing',
+      'Pool': 'green pool, pump not working, leaking pool',
+      'Cleaning': '3 bedroom move-out clean, carpet cleaning, after-builders clean',
+      'Electrical': 'power keeps tripping, no power to plugs, DB board COC',
+      'Plumbing:General': 'leaking tap, blocked drain, running toilet',
+      'Plumbing:Emergency': 'burst pipe, burst geyser, no water',
+      'Plumbing:Geyser replacement': '150 litre electric geyser, leaking geyser, geyser with COC'
+    };
+    function setExample() {
+      let key = serviceSel.value || 'default';
+      if (key === 'Plumbing') key = 'Plumbing:' + plumbSel.value;
+      issueBox.placeholder = 'For example: ' + (EXAMPLES[key] || EXAMPLES['default']) + ', etc.';
+    }
+    function togglePlumb() {
+      plumbField.classList.toggle('hidden', serviceSel.value !== 'Plumbing');
+      setExample();
+    }
+    serviceSel.addEventListener('change', togglePlumb);
+    plumbSel.addEventListener('change', () => {
+      if (plumbSel.value === 'Emergency') urgencySel.value = 'Emergency, same day';
+      setExample();
+    });
+
+    // Prefill from links like ?service=water-backup&suburb=Florida
+    (function prefill() {
+      const q = new URLSearchParams(location.search);
+      const map = { 'water-backup': 'Water backup', 'security': 'Security', 'roofing': 'Roofing', 'plumbing': 'Plumbing', 'electrical': 'Electrical', 'pool': 'Pool', 'cleaning': 'Cleaning' };
+      const s = map[(q.get('service') || '').toLowerCase()];
+      if (s) { serviceSel.value = s; togglePlumb(); }
+      const job = (q.get('job') || '').toLowerCase();
+      if (job === 'emergency') { plumbSel.value = 'Emergency'; urgencySel.value = 'Emergency, same day'; }
+      if (job === 'geyser') plumbSel.value = 'Geyser replacement';
+      setExample();
+      if (q.get('suburb')) { document.getElementById('hw-suburb').value = q.get('suburb'); matchArea(); }
+    })();
+
+    function newTrackKey() {
+      const a = 'abcdefghijkmnpqrstuvwxyz23456789', r = new Uint32Array(10); crypto.getRandomValues(r);
+      return Array.from(r, x => a[x % 32]).join('');
+    }
+    function showTrack(boxId, key) {
+      const url = 'https://www.foundrepairs.co.za/t?' + key;
+      const box = document.getElementById(boxId);
+      box.innerHTML = '<strong>Your tracking link</strong><br>We have also emailed you this link. Use it to follow your request:<br><a href="' + url + '">foundrepairs.co.za/t?' + key + '</a> <button type="button" class="btn btn-quiet copy">Copy link</button><br><span class="hint">Lost it? Go to Track your request on this site and enter your email or phone number.</span>';
+      box.querySelector('.copy').onclick = e => { navigator.clipboard && navigator.clipboard.writeText(url); e.target.textContent = 'Copied'; };
+      box.style.display = 'block';
+    }
+    function source() {
+      const q = new URLSearchParams(location.search);
+      return q.get('src') || q.get('utm_source') || document.referrer || 'direct';
     }
 
-    f.addEventListener('submit', async e => {
-      e.preventDefault();
-      if (!f.checkValidity()) { f.reportValidity(); return; }
-      if (!chosen().length) { alert('Tick at least one service you offer.'); return; }
-      const btn = f.querySelector('button'); btn.textContent = 'Uploading...'; btn.disabled = true;
+    function check(form) {
+      if (!form.checkValidity()) { form.reportValidity(); return false; }
+      return true;
+    }
 
-      const fd = new FormData();
-      ['businessName','email','yearsTrading','registration','hasTradeRegistration','googleName','avgJobValue','jobsCompleted','phone','whatsapp','writtenQuotes','guarantee','responseTime','teamSize','insurance']
-        .forEach(k => fd.append(k, f[k].value.trim()));
-      if (f.registrationDoc.files[0]) fd.append('registrationDoc', await shrink(f.registrationDoc.files[0]));
-      if (f.tradeDoc.files[0]) fd.append('tradeDoc', await shrink(f.tradeDoc.files[0]));
-      fd.append('service', chosen().join(', '));
-      fd.append('applicationId', q.get('id') || '');
+    async function send(url, payload) {
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      if (!res.ok) throw new Error('Failed');
+    }
+
+    function show(okId, errId, ok) {
+      document.getElementById(okId).style.display = ok ? 'block' : 'none';
+      document.getElementById(errId).style.display = ok ? 'none' : 'block';
+    }
+
+    // Homeowner form: same payload shape the n8n Code node already reads
+    (function () {
+      const f = document.getElementById('homeowner-form-el');
+      if (!f.querySelector('[data-human]')) {
+        const a = 2 + Math.floor(Math.random() * 8), b = 2 + Math.floor(Math.random() * 8);
+        const d = document.createElement('div');
+        d.className = 'field'; d.dataset.human = '1'; d.dataset.sum = String(a + b);
+        d.innerHTML = '<label for="human-check-home">Quick check: what is ' + a + ' + ' + b + '?</label>' +
+          '<input id="human-check-home" type="number" inputmode="numeric" required>';
+        f.querySelector('button[type=submit]').before(d);
+      }
+    })();
+    document.getElementById('homeowner-form-el').addEventListener('submit', async function (e) {
+      const hf = this;
+      if (document.getElementById('hw-issue').value.trim().length < 15) { e.preventDefault(); alert('Please describe the job in at least 15 characters.'); return; }
+      const hd = hf.querySelector('[data-human]');
+      if (!hd || Number(hf.querySelector('#human-check-home').value) !== Number(hd.dataset.sum)) { e.preventDefault(); alert('Please answer the quick check to send.'); return; }
+      e.preventDefault();
+      if (!check(this)) return;
+      const btn = this.querySelector('button[type=submit]');
+      btn.textContent = 'Sending...'; btn.disabled = true;
+
+      let service = this.service.value;
+      if (service === 'Plumbing' && plumbSel.value !== 'General') service = 'Plumbing - ' + plumbSel.value;
+
+      const issue = this.issue.value + ' [source: ' + source() + ']';
+      const trackKey = newTrackKey();
+      const payload = { data: { fields: [
+        { label: 'What is your full name?', type: 'INPUT_TEXT', value: this.name.value },
+        { label: 'What is your contact number?', type: 'INPUT_TEXT', value: this.phone.value },
+        { label: 'What is your email?', type: 'INPUT_TEXT', value: this.email.value },
+        { label: 'Which suburb are you in?', type: 'INPUT_TEXT', value: suburbWithRegion(this.suburb.value) },
+        { label: 'What service are you looking for?', type: 'MULTIPLE_CHOICE', value: ['opt1'], options: [{ id: 'opt1', text: service }] },
+        { label: 'Briefly describe what you need help with', type: 'INPUT_TEXT', value: issue },
+        { label: 'How urgent is this?', type: 'MULTIPLE_CHOICE', value: ['opt2'], options: [{ id: 'opt2', text: this.urgency.value }] },
+        { label: 'Tracking key', type: 'INPUT_TEXT', value: trackKey }
+      ] } };
 
       try {
-        const res = await fetch(HOOK, { method: 'POST', body: fd });
-        if (!res.ok) throw new Error();
-        document.getElementById('v-ok').style.display = 'block';
-        document.getElementById('v-err').style.display = 'none';
-        f.querySelectorAll('input,select').forEach(x => x.disabled = true);
-        btn.classList.add('hidden');
-      } catch {
-        document.getElementById('v-err').style.display = 'block';
-        btn.textContent = 'Submit for verification'; btn.disabled = false;
-      }
+        await send(HOMEOWNER_HOOK, payload);
+        show('hw-success', 'hw-error', true); showTrack('hw-track', trackKey);
+        this.reset(); togglePlumb();
+      } catch { show('hw-success', 'hw-error', false); }
+      btn.textContent = 'Send request'; btn.disabled = false;
+    });
+
+    (function () {
+      const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      const start = document.getElementById('hire-start'), end = document.getElementById('hire-end');
+      start.min = today; end.min = today;
+      start.addEventListener('change', () => { end.min = start.value || today; if (end.value && end.value < end.min) end.value = ''; });
+    })();
+
+    document.getElementById('hire-form-el').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (!check(this)) return;
+      const btn = this.querySelector('button[type=submit]');
+      btn.textContent = 'Sending...'; btn.disabled = true;
+      const trackKey = newTrackKey();
+      const detail = this.units.value + ' x ' + this.equipment.value + ', ' + this.startDate.value + ' to ' + this.endDate.value + ' [source: ' + source() + ']';
+      const payload = { data: { fields: [
+        { label: 'What is your full name?', type: 'INPUT_TEXT', value: this.name.value },
+        { label: 'What is your contact number?', type: 'INPUT_TEXT', value: this.whatsapp.value },
+        { label: 'What is your email?', type: 'INPUT_TEXT', value: this.email.value },
+        { label: 'Which suburb are you in?', type: 'INPUT_TEXT', value: this.address.value + ', ' + this.area.value },
+        { label: 'What service are you looking for?', type: 'MULTIPLE_CHOICE', value: ['opt1'], options: [{ id: 'opt1', text: 'Portable Toilet Hire' }] },
+        { label: 'Briefly describe what you need help with', type: 'INPUT_TEXT', value: detail },
+        { label: 'How urgent is this?', type: 'MULTIPLE_CHOICE', value: ['opt2'], options: [{ id: 'opt2', text: 'Starts ' + this.startDate.value }] },
+        { label: 'Tracking key', type: 'INPUT_TEXT', value: trackKey }
+      ] } };
+      try { await send(HOMEOWNER_HOOK, payload); show('hire-success', 'hire-error', true); showTrack('hire-track', trackKey); this.reset(); }
+      catch { show('hire-success', 'hire-error', false); }
+      btn.textContent = 'Send hire request'; btn.disabled = false;
+    });
+
+    document.getElementById('contractor-form-el').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (!check(this)) return;
+      const svcs = Array.from(this.querySelectorAll('input[name=svc]:checked')).map(b => b.value);
+      if (!svcs.length) { alert('Tick at least one service you offer.'); return; }
+      if (!areaBoxes().some(a => a.checked)) { alert('Tick at least one area you serve.'); return; }
+      const btn = this.querySelector('button[type=submit]');
+      btn.textContent = 'Sending...'; btn.disabled = true;
+      const payload = {
+        businessName: this.businessName.value, contactPerson: this.contactPerson.value,
+        email: this.email.value, whatsapp: this.whatsapp.value,
+        service: svcs.join(', '), area: areaBoxes().filter(a => a.checked).map(a => a.value).join(', ')
+      };
+      try { await send(CONTRACTOR_HOOK, payload); show('ct-success', 'ct-error', true); this.reset(); }
+      catch { show('ct-success', 'ct-error', false); }
+      btn.textContent = 'Apply to receive leads'; btn.disabled = false;
     });
   </script>
 </body>
