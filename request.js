@@ -31,13 +31,6 @@
     form.startDate.addEventListener('change', () => { form.endDate.min = form.startDate.value || today; });
   }
   function addHuman(f) {
-    if (f.querySelector('[data-human]')) return;
-    const a = 2 + Math.floor(Math.random() * 8), b = 2 + Math.floor(Math.random() * 8);
-    const d = document.createElement('div');
-    d.className = 'field'; d.dataset.human = '1'; d.dataset.sum = String(a + b);
-    d.innerHTML = '<label for="human-check-' + f.id + '">Quick check: what is ' + a + ' + ' + b + '?</label>' +
-      '<input id="human-check-' + f.id + '" type="number" inputmode="numeric" required>';
-    f.querySelector('button[type=submit]').before(d);
     syncSize(f);
   }
   function syncSize(f) {
@@ -45,11 +38,6 @@
     const emergency = !!(f.jobType && f.jobType.value === 'Emergency');
     box.style.display = emergency ? 'none' : '';
     const sel = box.querySelector('select'); if (sel) sel.required = !emergency;
-  }
-  function humanOK(f) {
-    const d = f.querySelector('[data-human]');
-    if (!d) return false;
-    return Number(d.querySelector('input').value) === Number(d.dataset.sum);
   }
   const SIZE_EXAMPLES = {
     'Water backup': { Small: 'A pump or tank needs repair, or the tank needs cleaning.', Big: 'A borehole, or a JoJo tank with a booster pump, is needed.' },
@@ -89,14 +77,12 @@
   }
   addSize(form);
   if (form.jobType) form.jobType.addEventListener('change', () => syncSize(form));
-  addHuman(form);
   const key = () => { const a = 'abcdefghijkmnpqrstuvwxyz23456789', r = new Uint32Array(10); crypto.getRandomValues(r); return Array.from(r, x => a[x % 32]).join(''); };
   const source = () => { const q = new URLSearchParams(location.search); return form.dataset.page + ' page, ' + (q.get('src') || q.get('utm_source') || document.referrer || 'direct'); };
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
     if (!hire && form.issue.value.trim().length < 15) { alert('Please describe the job in at least 15 characters.'); form.issue.focus(); return; }
-    if (!humanOK(form)) { alert('Please answer the quick check to send.'); return; }
     const turnstile = (form.querySelector('[name="cf-turnstile-response"]') || {}).value || '';
     if (!turnstile) { alert('Please complete the security check.'); return; }
     const btn = form.querySelector('button[type=submit]'), label = btn.textContent;
