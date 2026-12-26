@@ -444,6 +444,7 @@
           </div>
           <div class="notice ok" id="hw-track"></div>
           <div class="notice err" id="hw-error">The request did not go through. Try again and the form will send.</div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAHCc82g-nsstMKtN" style="margin:12px 0"></div>
           <button type="submit" class="btn btn-primary">Send request</button>
         </form>
       </div>
@@ -530,6 +531,7 @@
           <div class="notice ok" id="hire-success">Request received. It has gone straight to hire companies that serve your area, and the first to accept will contact you directly.</div>
           <div class="notice ok" id="hire-track"></div>
           <div class="notice err" id="hire-error">The request did not go through. Try again and the form will send.</div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAHCc82g-nsstMKtN" style="margin:12px 0"></div>
           <button type="submit" class="btn btn-primary">Send hire request</button>
         </form>
       </div>
@@ -622,6 +624,7 @@
           </label>
           <div class="notice ok" id="ct-success">Application received. Check your email (and spam folder) for a link to confirm your email and finish your application.</div>
           <div class="notice err" id="ct-error">The application did not go through. Try again, or email leads@foundrepairs.co.za.</div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAHCc82g-nsstMKtN" style="margin:12px 0"></div>
           <button type="submit" class="btn btn-primary">Apply to receive leads</button>
         </form>
       </div>
@@ -787,13 +790,17 @@
       return q.get('src') || q.get('utm_source') || document.referrer || 'direct';
     }
 
+    let turnstileTok = '';
     function check(form) {
       if (!form.checkValidity()) { form.reportValidity(); return false; }
+      const tk = (form.querySelector('[name="cf-turnstile-response"]') || {}).value || '';
+      if (!tk) { alert('Please complete the security check.'); return false; }
+      turnstileTok = tk;
       return true;
     }
 
     async function send(url, payload) {
-      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ turnstile: turnstileTok }, payload)) });
       if (!res.ok) throw new Error('Failed');
     }
 
@@ -898,5 +905,6 @@
       btn.textContent = 'Apply to receive leads'; btn.disabled = false;
     });
   </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>

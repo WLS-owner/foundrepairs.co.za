@@ -211,7 +211,8 @@
         </label>
         <div class="notice ok" id="v-ok">Received. We check your details automatically and email you the result within a few minutes. Check your spam folder if it is not in your inbox. To update your details later, open the link in your email again. We may ask for proof of any answer.</div>
         <div class="notice err" id="v-err">Upload failed. Check your connection and try again, or email info@foundrepairs.co.za.</div>
-        <button class="btn" type="submit">Submit for verification</button>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAHCc82g-nsstMKtN" style="margin:12px 0"></div>
+          <button class="btn" type="submit">Submit for verification</button>
       </form>
     </div>
   </main>
@@ -296,6 +297,7 @@
       fd.append('service', chosen().join(', '));
       fd.append('wantJobs', [...Array.from(f.querySelectorAll('input[name=wantJob]')).filter(b => b.checked).map(b => b.value), f.wantOther.value.trim()].filter(Boolean).join(', '));
       fd.append('applicationId', q.get('id') || '');
+      fd.append('turnstile', (f.querySelector('[name="cf-turnstile-response"]') || {}).value || '');
 
       try {
         const res = await fetch(HOOK, { method: 'POST', body: fd });
@@ -309,5 +311,6 @@
       }
     });
   </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>

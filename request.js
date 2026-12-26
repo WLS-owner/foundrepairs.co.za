@@ -97,6 +97,8 @@
     if (!form.checkValidity()) { form.reportValidity(); return; }
     if (!hire && form.issue.value.trim().length < 15) { alert('Please describe the job in at least 15 characters.'); form.issue.focus(); return; }
     if (!humanOK(form)) { alert('Please answer the quick check to send.'); return; }
+    const turnstile = (form.querySelector('[name="cf-turnstile-response"]') || {}).value || '';
+    if (!turnstile) { alert('Please complete the security check.'); return; }
     const btn = form.querySelector('button[type=submit]'), label = btn.textContent;
     btn.textContent = 'Sending...'; btn.disabled = true;
     let service = form.dataset.service;
@@ -107,7 +109,7 @@
     const issue = (hire ? form.units.value + ' x ' + form.equipment.value + ', ' + form.startDate.value + ' to ' + form.endDate.value : form.issue.value) + ' [source: ' + source() + ']';
     const urgency = hire ? 'Starts ' + form.startDate.value : form.urgency.value;
     const k = key(), t = (label, value) => ({ label, type: 'INPUT_TEXT', value }), c = (label, id, text) => ({ label, type: 'MULTIPLE_CHOICE', value: [id], options: [{ id, text }] });
-    const payload = { data: { fields: [
+    const payload = { turnstile, data: { fields: [
       t('What is your full name?', form.name.value), t('What is your contact number?', form.phone.value), t('What is your email?', form.email.value),
       t('Which suburb are you in?', suburb), c('What service are you looking for?', 'opt1', service),
       t('Briefly describe what you need help with', issue), c('How urgent is this?', 'opt2', urgency), t('Tracking key', k) ] } };
