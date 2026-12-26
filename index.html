@@ -273,11 +273,32 @@
           <li><strong>Send your request</strong>Two minutes: the job, your suburb, how soon.</li>
           <li><strong>We match you</strong>We show the job to vetted contractors who serve your suburb. Only the first two to accept get your number.</li>
           <li><strong>A contractor contacts the client</strong>The client gets the contractor's name and number by SMS. They agree the price directly with the contractor.</li>
-          <li><strong>We follow up</strong>The next day we ask if they called. If they did not, we chase them, then offer your job to someone else.</li>
+          <li><strong>We stay in touch</strong>The next day we check that your contractor has been in touch. If they have not, we chase them. If they cannot take the job, we ask whether you want us to find someone new, and we keep you updated until the job is done.</li>
         </ol>
       </div>
     </div>
   </header>
+
+  <section id="stay-in-touch">
+    <div class="wrap">
+      <div class="section-head"><h2>We know how frustrating it is to wait for a contractor</h2></div>
+      <p>Waiting for a call that never comes, or hearing "we are fully booked" for the third time, costs you time, money and peace of mind. We understand that. So we do not send your request and walk away. We keep in touch with you and your contractor until the job is done.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><h2>Questions people ask us</h2></div>
+      <details><summary>Does it cost me anything?</summary><p>No. Sending a request is free. You only agree the price with the contractor you choose.</p></details>
+      <details><summary>How many contractors see my request?</summary><p>Only up to two contractors get your details. The first two to accept your job get your number.</p></details>
+      <details><summary>How quickly will I hear back?</summary><p>Most requests are picked up within a few days. Urgent jobs are shown first to contractors who can start quickly.</p></details>
+      <details><summary>What if my contractor does not call me?</summary><p>We check in the next day. If they have not been in touch, we chase them. If they cannot take the job, we ask whether you want us to find someone new.</p></details>
+      <details><summary>Will you check on the job after the contractor starts?</summary><p>Yes. We keep in touch with you and your contractor until the job is done.</p></details>
+      <details><summary>How do you choose contractors?</summary><p>Every contractor applies first. We check their details and registration, and we ask them about the work they do before they receive any leads.</p></details>
+      <details><summary>Which areas do you cover?</summary><p>We cover Johannesburg and Pretoria, plus the suburbs on the request form.</p></details>
+      <details><summary>Will my details be shared with anyone else?</summary><p>We share your name, number and job details only with the contractors who receive your request, and we follow our privacy policy.</p></details>
+    </div>
+  </section>
 
   <section id="agents">
     <div class="wrap">
@@ -400,6 +421,7 @@
             <label for="hw-service">Service</label>
             <select id="hw-service" name="service" required>
               <option value="" disabled selected>Select a service</option>
+              <option value="Renovation">Renovation (bathroom, kitchen)</option>
               <option value="Water backup">Water backup (tanks, pumps, boreholes)</option>
               <option value="Security">Security (fencing, CCTV, alarms, gate motors)</option>
               <option value="Roofing">Roofing (leaks, waterproofing, gutters)</option>
@@ -586,6 +608,7 @@
           <div class="field"><label>Services you offer</label><span class="hint">Tick every service you do. You get leads for each one.</span></div>
           <div class="areas services-pick">
             <div class="area-group">
+              <label><input type="checkbox" name="svc" value="Renovation"> Renovation</label>
               <label><input type="checkbox" name="svc" value="Water backup"> Water backup</label>
               <label><input type="checkbox" name="svc" value="Security"> Security</label>
               <label><input type="checkbox" name="svc" value="Roofing"> Roofing</label>
@@ -709,7 +732,8 @@
     const urgencySel = document.getElementById('hw-urgency');
 
     const SIZE_EXAMPLES = {
-      'Water backup': { Small: 'A pump or tank needs repair, or the tank needs cleaning.', Big: 'A borehole, or a JoJo tank with a booster pump, is needed.' },
+      'Renovation': { Small: 'One room refresh: tiling, fittings, paint or sealing.', Big: 'A full kitchen or bathroom rebuild.' },
+    'Water backup': { Small: 'A pump or tank needs repair, or the tank needs cleaning.', Big: 'A borehole, or a JoJo tank with a booster pump, is needed.' },
       'Roofing': { Small: 'A leak from a few tiles or one flashing, in one spot.', Big: 'Leaks in several places, or the roof needs re-sheeting or replacing.' },
       'Electrical': { Small: 'One plug, switch or breaker is faulty, or the gate motor or electric fence has a fault.', Big: 'A whole room needs rewiring, or the DB board needs replacing.' },
       'Security': { Small: 'One camera, sensor or intercom added to an existing system.', Big: 'A new CCTV or alarm system, or a monthly armed response subscription.' },

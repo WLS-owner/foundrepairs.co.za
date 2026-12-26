@@ -40,6 +40,7 @@
     const sel = box.querySelector('select'); if (sel) sel.required = !emergency;
   }
   const SIZE_EXAMPLES = {
+    'Renovation': { Small: 'One room refresh: tiling, fittings, paint or sealing.', Big: 'A full kitchen or bathroom rebuild.' },
     'Water backup': { Small: 'A pump or tank needs repair, or the tank needs cleaning.', Big: 'A borehole, or a JoJo tank with a booster pump, is needed.' },
     'Roofing': { Small: 'A leak from a few tiles or one flashing, in one spot.', Big: 'Leaks in several places, or the roof needs re-sheeting or replacing.' },
     'Electrical': { Small: 'One plug, switch or breaker is faulty, or the gate motor or electric fence has a fault.', Big: 'A whole room needs rewiring, or the DB board needs replacing.' },
