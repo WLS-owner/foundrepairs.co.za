@@ -13,5 +13,5 @@ a.btn{display:inline-block;margin-top:12px;background:#0158A4;color:#fff;text-de
 </style></head><body>
 <div class="box"><img src="logo.png" alt="Found Repairs"><h1 id="t">Payment received</h1><p>Thank you. The client's name, phone number and job details are on their way to your email.</p><p>If they have not arrived within 5 minutes, check your spam folder or email <a href="mailto:leads@foundrepairs.co.za">leads@foundrepairs.co.za</a>.</p>
 <a class="btn" href="https://www.foundrepairs.co.za/">Back to Found Repairs</a></div>
-<script>if(new URLSearchParams(location.search).get("credit")){document.getElementById("t").textContent="Lead claimed with your credit";document.title="Lead claimed | Found Repairs";}</script>
+<script>var q=new URLSearchParams(location.search);if(q.get("free")){document.getElementById("t").textContent="Free lead claimed";document.title="Lead claimed | Found Repairs";}else if(q.get("credit")){document.getElementById("t").textContent="Lead claimed with your credit";document.title="Lead claimed | Found Repairs";}</script>
 </body></html>
